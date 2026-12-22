@@ -1187,3 +1187,226 @@ footer {
 .account svg {
   width: 16px;
 }
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(325px, 100%), 1fr));
+  gap: 18px;
+}
+.courseGrid section + section,
+.courseGrid section {
+  margin: 0;
+}
+.courseCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.courseCard .eyebrow {
+  margin: 19px 0 6px;
+}
+.courseCard h2,
+.courseHero h2 {
+  margin: 2px 0 8px;
+  letter-spacing: -0.7px;
+}
+.courseCard .meter {
+  margin-top: auto;
+  padding: 12px 0 20px;
+  color: var(--accent);
+}
+.courseCard .library {
+  padding-bottom: 0;
+  color: var(--accent);
+}
+.chip {
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #f1effe;
+  color: #534892;
+  font-size: 12px;
+  font-weight: 600;
+}
+.courseCard .links {
+  gap: 6px;
+  margin-top: 6px;
+}
+.courseIcon {
+  display: grid;
+  place-items: center;
+  background: #edeafd;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.courseIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.courseCard:nth-child(even) .courseIcon,
+.shelfRow:nth-child(odd) .courseIcon {
+  background: #e2f4ef;
+  color: #1d7264;
+}
+.shelfRow {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.shelfRow .fill {
+  gap: 5px;
+}
+.shelfRow:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.shelfRow > svg,
+.library svg {
+  color: var(--quiet);
+  width: 16px;
+}
+.shelfRow:hover,
+.sourceGroup label:hover {
+  color: var(--accent);
+}
+.courseHero,
+.courseNav,
+.switches,
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.courseHero,
+.courseNav {
+  justify-content: space-between;
+}
+.courseHero p,
+.courseNav p {
+  margin: 0;
+}
+.importer label {
+  margin: 12px 0;
+}
+.importer .choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+}
+.choice:has(:checked) {
+  background: #f6f4ff;
+  border-color: #b0a1ef;
+}
+.choice input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.choice svg {
+  color: var(--accent);
+}
+.days {
+  gap: 5px;
+}
+.days button {
+  flex: 1;
+  padding: 9px 0;
+  background: #f2f3f9;
+  border-radius: 7px;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.days button[aria-pressed="true"] {
+  background: #e9e5fc;
+  color: #4f38bd;
+}
+.previewRow {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.sourceGroup {
+  margin: 20px 0;
+}
+.sourceGroup > small {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+.importer pre {
+  max-height: 360px;
+  overflow: auto;
+}
+.importer .preview .primary {
+  margin-top: 16px;
+}
+nav {
+  gap: 18px;
+}
+@media (max-width: 980px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+  }
+  .top nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    height: 45px;
+    overflow: auto;
+    gap: 10px;
+  }
+  .top nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  .top nav {
+    gap: 9px;
+  }
+  .top nav button {
+    font-size: 11px;
+  }
+  .courseNav .buttons,
+  .switches {
+    gap: 6px;
+  }
+  .switches button,
+  .courseNav button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .courseHero .primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .courseCard .between {
+    flex-wrap: wrap;
+  }
+  .stats strong {
+    font-size: 15px;
+  }
+  .importer .pad {
+    padding: 16px;
+  }
+}
+@media (max-width: 810px) {
+  .stats strong small {
+    display: block;
+    font-size: 11px;
+  }
+  .hero .meta {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}

@@ -117,7 +117,8 @@
         "Checks": 40,
         "Package": 25,
         "Recall": 15
-      }
+      },
+      "course": "cmu-11-768"
     },
     {
       "id": "stanford-a1",
@@ -160,7 +161,8 @@
         "P16": 60,
         "P17": 95,
         "Checks": 45
-      }
+      },
+      "course": "stanford-cs329z"
     },
     {
       "id": "stanford-a2",
@@ -192,7 +194,8 @@
         "§4.3": 70,
         "§4.4": 90,
         "§4.5": 35
-      }
+      },
+      "course": "stanford-cs329z"
     },
     {
       "id": "cmu-a2",
@@ -217,7 +220,8 @@
         "Part 4": 85,
         "Report": 50,
         "Checks": 35
-      }
+      },
+      "course": "cmu-11-768"
     },
     {
       "id": "cmu-a3",
@@ -248,7 +252,8 @@
         "Part 5": 155,
         "Report": 105,
         "Checks": 35
-      }
+      },
+      "course": "cmu-11-768"
     },
     {
       "id": "joint-capstone",
@@ -378,7 +383,8 @@
         "Stanford L1",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-1",
@@ -392,7 +398,8 @@
         "CMU L1",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-2",
@@ -406,7 +413,8 @@
         "Stanford L2",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-3",
@@ -420,7 +428,8 @@
         "Stanford L3",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-4",
@@ -434,7 +443,8 @@
         "Stanford L4",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-5",
@@ -448,7 +458,8 @@
         "CMU L2",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-6",
@@ -462,7 +473,8 @@
         "CMU L3",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-7",
@@ -476,7 +488,8 @@
         "Stanford L7",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-8",
@@ -490,7 +503,8 @@
         "CMU L4",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-9",
@@ -504,7 +518,8 @@
         "Stanford L6",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-10",
@@ -518,7 +533,8 @@
         "CMU L5",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-11",
@@ -532,7 +548,8 @@
         "Stanford L5",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-12",
@@ -546,7 +563,8 @@
         "CMU L13",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-13",
@@ -560,7 +578,8 @@
         "Stanford L17",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-14",
@@ -574,7 +593,8 @@
         "Stanford L13",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-15",
@@ -588,7 +608,8 @@
         "Stanford L15",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-16",
@@ -602,7 +623,8 @@
         "CMU L6",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-17",
@@ -616,7 +638,8 @@
         "Stanford L16",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-18",
@@ -630,7 +653,8 @@
         "Stanford L10",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-19",
@@ -644,7 +668,8 @@
         "Stanford L18",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-20",
@@ -658,7 +683,8 @@
         "CMU L14",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-21",
@@ -673,7 +699,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-22",
@@ -688,7 +715,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-23",
@@ -703,7 +731,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-24",
@@ -718,7 +747,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-25",
@@ -733,7 +763,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-26",
@@ -748,7 +779,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-27",
@@ -763,7 +795,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-28",
@@ -778,7 +811,8 @@
         "CMU repo 1"
       ],
       "milestone": "cmu-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-30",
@@ -793,7 +827,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-31",
@@ -808,7 +843,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-32",
@@ -823,7 +859,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-33",
@@ -838,7 +875,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-34",
@@ -853,7 +891,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-35",
@@ -868,7 +907,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-36",
@@ -883,7 +923,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-37",
@@ -898,7 +939,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-38",
@@ -913,7 +955,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-39",
@@ -928,7 +971,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-40",
@@ -943,7 +987,8 @@
         "Stanford repo 1"
       ],
       "milestone": "stanford-a1",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-42",
@@ -956,7 +1001,8 @@
       "resources": [
         "Coursework"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-43",
@@ -970,7 +1016,8 @@
         "CMU L15",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-44",
@@ -984,7 +1031,8 @@
         "Stanford L8",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-45",
@@ -998,7 +1046,8 @@
         "CMU L18",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-46",
@@ -1012,7 +1061,8 @@
         "CMU L7",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-47",
@@ -1026,7 +1076,8 @@
         "CMU L10",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-48",
@@ -1040,7 +1091,8 @@
         "Stanford L11",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-49",
@@ -1054,7 +1106,8 @@
         "Stanford L12",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-50",
@@ -1067,7 +1120,8 @@
       "resources": [
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-51",
@@ -1081,7 +1135,8 @@
         "CMU L22",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-52",
@@ -1095,7 +1150,8 @@
         "Stanford L19",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-53",
@@ -1109,7 +1165,8 @@
         "Stanford L14",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-84",
@@ -1123,7 +1180,8 @@
         "Paper brief",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-85",
@@ -1136,7 +1194,8 @@
       "resources": [
         "Paper brief"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-56",
@@ -1151,7 +1210,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-57",
@@ -1166,7 +1226,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-58",
@@ -1181,7 +1242,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-59",
@@ -1196,7 +1258,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-60",
@@ -1211,7 +1274,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-61",
@@ -1226,7 +1290,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-62",
@@ -1241,7 +1306,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-63",
@@ -1256,7 +1322,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-64",
@@ -1271,7 +1338,8 @@
         "Stanford repo 2"
       ],
       "milestone": "stanford-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-66",
@@ -1284,7 +1352,8 @@
       "resources": [
         "Coursework"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-67",
@@ -1298,7 +1367,8 @@
         "Peer tasks",
         "Stanford A2"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-68",
@@ -1312,7 +1382,8 @@
         "Peer tasks",
         "Stanford A2"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-69",
@@ -1326,7 +1397,8 @@
         "CMU L17",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-70",
@@ -1340,7 +1412,8 @@
         "CMU L19",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-71",
@@ -1354,7 +1427,8 @@
         "CMU A2",
         "CMU repo 2"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-72",
@@ -1369,7 +1443,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-73",
@@ -1384,7 +1459,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-74",
@@ -1399,7 +1475,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-75",
@@ -1414,7 +1491,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-76",
@@ -1429,7 +1507,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-77",
@@ -1444,7 +1523,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-78",
@@ -1459,7 +1539,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-79",
@@ -1474,7 +1555,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-80",
@@ -1489,7 +1571,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-81",
@@ -1504,7 +1587,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-82",
@@ -1519,7 +1603,8 @@
         "CMU repo 2"
       ],
       "milestone": "cmu-a2",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-54",
@@ -1532,7 +1617,8 @@
       "resources": [
         "Paper brief"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-55",
@@ -1545,7 +1631,8 @@
       "resources": [
         "Student talks"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-86",
@@ -1559,7 +1646,8 @@
         "Stanford L9",
         "Stanford syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "stanford-cs329z"
     },
     {
       "id": "course-87",
@@ -1573,7 +1661,8 @@
         "CMU L8",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-88",
@@ -1587,7 +1676,8 @@
         "CMU L9",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-89",
@@ -1601,7 +1691,8 @@
         "CMU L11",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-90",
@@ -1615,7 +1706,8 @@
         "CMU L12",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-91",
@@ -1629,7 +1721,8 @@
         "CMU L20",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-92",
@@ -1643,7 +1736,8 @@
         "CMU L21",
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-93",
@@ -1656,7 +1750,8 @@
       "resources": [
         "CMU syllabus"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-94",
@@ -1670,7 +1765,8 @@
         "CMU A3",
         "CMU repo 3"
       ],
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-95",
@@ -1685,7 +1781,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-96",
@@ -1700,7 +1797,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-97",
@@ -1715,7 +1813,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-98",
@@ -1730,7 +1829,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-99",
@@ -1745,7 +1845,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-100",
@@ -1760,7 +1861,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-101",
@@ -1775,7 +1877,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-102",
@@ -1790,7 +1893,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-103",
@@ -1805,7 +1909,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-104",
@@ -1820,7 +1925,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-105",
@@ -1835,7 +1941,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-106",
@@ -1850,7 +1957,8 @@
         "CMU repo 3"
       ],
       "milestone": "cmu-a3",
-      "exclusive": true
+      "exclusive": true,
+      "course": "cmu-11-768"
     },
     {
       "id": "course-108",
@@ -2473,6 +2581,18 @@
       "phase": "Final handoff",
       "milestone": "joint-capstone",
       "exclusive": true
+    }
+  ],
+  "courses": [
+    {
+      "id": "stanford-cs329z",
+      "title": "Stanford CS329Z",
+      "provider": "Stanford University"
+    },
+    {
+      "id": "cmu-11-768",
+      "title": "CMU 11-768",
+      "provider": "Carnegie Mellon University"
     }
   ]
 }

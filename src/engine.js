@@ -71,7 +71,10 @@ export const calendar = (c) =>
   c.calendar ?? { minutes: 90, days: [1, 2, 3, 4, 5, 6] };
 export const allowed = (p, d) => calendar(p.config).days.includes(day(d) || 7);
 export function compile(c) {
-  fields(c, "version id title provider resources tasks milestones calendar");
+  fields(
+    c,
+    "version id title provider resources tasks milestones calendar courses",
+  );
   const { minutes: cap, days } = calendar(c);
   fields(calendar(c), "minutes days");
   check(
@@ -91,6 +94,25 @@ export function compile(c) {
   id(c.id);
   text(c.title);
   if (c.provider !== undefined) text(c.provider);
+  const owners = new Set();
+  if ("courses" in c) {
+    check(
+      Array.isArray(c.courses) && c.courses.length,
+      "Include at least one course.",
+    );
+    for (const item of c.courses) {
+      fields(item, "id title provider");
+      id(item.id);
+      text(item.title);
+      if (item.provider !== undefined) text(item.provider);
+      check(!owners.has(item.id), "Duplicate course " + item.id);
+      owners.add(item.id);
+    }
+  }
+  const ownership = (x) => {
+    if ("course" in x)
+      check(owners.has(x.course), "Unknown course for " + x.id);
+  };
   const res = c.resources ?? {};
   check(
     typeof res === "object" && !Array.isArray(res),
@@ -113,9 +135,10 @@ export function compile(c) {
   for (const g of c.milestones || []) {
     fields(
       g,
-      "id title kind label description prerequisites estimates buffer final start due",
+      "id title kind label description prerequisites estimates buffer final start due course",
     );
     id(g.id);
+    ownership(g);
     text(g.title);
     text(g.kind, 40);
     list(g.prerequisites);
@@ -140,9 +163,10 @@ export function compile(c) {
   for (const a of c.tasks) {
     fields(
       a,
-      "id title type minutes prerequisites milestone description resources label phase url exclusive",
+      "id title type minutes prerequisites milestone description resources label phase url exclusive course",
     );
     id(a.id);
+    ownership(a);
     text(a.title);
     text(a.type, 32);
     list(a.prerequisites);
@@ -164,6 +188,11 @@ export function compile(c) {
     );
     if ("milestone" in a)
       check(groups.has(a.milestone), "Unknown milestone " + a.milestone);
+    if (a.milestone)
+      check(
+        groups.get(a.milestone).course === a.course,
+        "Task and milestone must belong to the same course: " + a.id,
+      );
     tasks.set(a.id, a);
     const u = a.milestone || a.id;
     if (!units.has(u)) units.set(u, []);
@@ -171,13 +200,23 @@ export function compile(c) {
     const n = Math.ceil(a.minutes / cap);
     refs.set(a.id, n === 1 ? a.id : a.id + "#" + n);
   }
+  for (const owner of owners)
+    check(
+      c.tasks.some((a) => a.course === owner),
+      "Empty course " + owner,
+    );
   for (const g of groups.values()) {
     check(units.has(g.id), "Empty milestone " + g.id);
     if (g.final)
       g.prerequisites = [
         ...new Set([
           ...g.prerequisites,
-          ...c.tasks.filter((a) => a.milestone !== g.id).map((a) => a.id),
+          ...c.tasks
+            .filter(
+              (a) =>
+                a.milestone !== g.id && (!g.course || a.course === g.course),
+            )
+            .map((a) => a.id),
         ]),
       ];
   }
@@ -363,6 +402,7 @@ export function schedule(p, t = today()) {
         type: "Buffer",
         deps: [],
         milestone: g.id,
+        course: g.course,
         buffer: true,
         description:
           "Use this time for remaining work or release it if you finish early.",

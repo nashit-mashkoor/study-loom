@@ -152,27 +152,37 @@ export function download(name, value) {
 }
 export function revise(p, c) {
   check(c.id === p.config.id, "Use the ID of the active plan.");
-  const output = fresh(c, p.start),
-    before = compile(p.config),
+  const before = compile(p.config),
     after = compile(c);
-  output.off = [...p.off];
-  // Keep session-level progress only where boundaries have not changed.
-  for (const [sid, a] of after.sessions) {
-    const old = before.sessions.get(sid);
-    if (
-      !old ||
-      old.minutes !== a.minutes ||
-      before.refs.get(old.id) !== after.refs.get(a.id)
-    )
+  // A configuration change must not detach a recorded session, note or date.
+  const history = new Set(
+    ["s", "n", "types", "when"].flatMap((k) => Object.keys(p[k])),
+  );
+  for (const sid of history) {
+    if (sid.startsWith("@")) {
+      check(
+        after.groups.get(sid.slice(1))?.buffer,
+        "Keep the recorded buffer " + sid,
+      );
       continue;
-    for (const k of ["n", "s", "types", "when"])
-      if (p[k][sid]) output[k][sid] = p[k][sid];
+    }
+    const old = before.sessions.get(sid),
+      next = after.sessions.get(sid);
+    check(
+      old &&
+        next &&
+        old.minutes === next.minutes &&
+        before.refs.get(old.id) === after.refs.get(old.id),
+      "Saved work would be lost for " +
+        sid +
+        ". Keep its ID and session lengths or create a separate plan.",
+    );
   }
-  for (const [id] of after.groups) {
-    if (p.settings[id]) output.settings[id] = p.settings[id];
-    const sid = "@" + id;
-    for (const k of ["n", "s", "when"])
-      if (p[k][sid]) output[k][sid] = p[k][sid];
-  }
-  return output;
+  for (const id of Object.keys(p.settings))
+    if (before.groups.has(id))
+      check(
+        after.groups.has(id),
+        "Keep the milestone with saved settings: " + id,
+      );
+  return { ...p, config: c };
 }

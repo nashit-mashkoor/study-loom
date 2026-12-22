@@ -33,25 +33,39 @@ The optional checks directory contains two isolated tests. Run npm install --no-
 VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_test npm run build
 ```
 
-## Using the planner
+## Plans, courses and progress
 
-- The AI agents example opens on first use. It combines both universities into one coordinated calendar. The same engine and course format drive every plan. The two example files are in courses/. Replace the starter import in src/store.js for a different default in a fresh browser.
-- Add → New plan creates an independent course. Copy the generated prompt into an external LLM, add the source material and request, then paste JSON or open a file. Check URLs, time estimates and dependencies in the preview. Each plan has its own budget. For one shared budget generate one combined plan or use Add tasks.
-- Add → Add tasks accepts a version 2 plan fragment with the active plan ID. Provide only new tasks and any new milestones or resources. Tasks follow prerequisites, keeping milestones together. Independent additions come first. The old version 1 tasks array wrapper is supported for appends.
-- Add → Update plan loads the entire current config for editing. Keep the plan ID and task IDs stable. Resized or removed sessions can lose progress and notes. Export progress first. Recorded completions remain historical when prerequisites change. Milestone date overrides take priority over configured dates.
-- Export config downloads only the course definition. Personal labels, dates set in the interface, notes, progress and skipped days are part of Export progress. Import progress replaces the entire library after confirmation. It accepts Studyloom backups or Agent Studies JSON progress exports. Automatic migration reads the prior local storage key on the same origin. Switching domains, devices or local filenames may require a JSON transfer.
-- Use Milestones to inspect prerequisites, change start constraints and due dates, attach work links and mark an entire assignment done. Complete individual sessions through the weekly plan or Resources. Notes autosave. Use History to correct the record. Skip today moves remaining tasks. Planned time limits apply to scheduled work. Early completion can record multiple finished sessions on the same date.
+A plan is a calendar with its own time budget, start, skipped days and learner history. A course is reusable curriculum inside that plan. Sessions, quizzes, lectures, readings and practical work use the same task model. Assignments and projects group tasks into milestones. Course finals wait for that course. A shared final waits for everything in the plan.
+
+- **Courses** opens each course’s schedule, links, progress, deadlines and reusable JSON export. The starter plan includes Stanford CS329Z, CMU 11-768 and a shared capstone. The original order is interleaved.
+- **Add → Build plan** lets you choose courses from one or more plans, name your plan and set its study days and minutes. It creates independent copies. Selecting several courses from the same plan keeps their original sequence. Sources are combined in selection order. External prerequisites travel with a course as shared preparation. Select the shared work option to include the joint capstone too. Its prerequisites can pull in other coursework.
+- **Courses → Add course** reuses a course in the active plan. Pick placement, check dates and confirm. Required prerequisites take precedence, so an entire assignment stays together. Duplicate course IDs in one plan are rejected. Duplicate task, resource and milestone identifiers are remapped in the incoming content. Identical standalone prerequisite lessons can be shared.
+- **Add → Import course** accepts a standalone version 2 config and uses the active plan’s time budget. **Import plan** starts an independent plan from JSON. Both pages include an example and a prompt to copy into your external LLM. Review the links before using them. No LLM runs in Studyloom.
+- **Add tasks** targets an existing course or shared work. Supply new tasks and milestones only. To express a cross-course dependency reference a task ID from the active plan. **Update plan** uses the full config and requires stable IDs. Use this to change course order or links. You can build a new plan from a subset if you want to keep the original intact.
+- **Milestones**, **Resources** and **History** filter by course. Use a session to record completion, type and notes. Use the milestone dialog for personal date targets and work links.
+
+### Existing data and rollback
+
+No SQL migration is required for this release. The existing Supabase row and revision checks remain unchanged. Loading the previous AI agents plan derives its course memberships from the original IDs in memory. Other flat version 2 plans appear as a single course. The view does not write an upgrade to the server on page load. Older Agent Studies backups are still supported. The original session keys stay in place.
+
+Export progress before updating your deployment. Refresh old tabs on all devices before saving a multi-course config. Older clients cannot read the new optional fields. Export config includes definitions only. Export progress includes every plan, skipped day, note, type override, saved date and personal setting. Keep backups private.
+
+An update is blocked when it would detach a saved session, change its duration or split count, or drop a milestone with saved settings. Keep IDs stable when changing titles. Before modifying an existing config or restoring a backup, the app requests a download of the previous library. Browser download settings can block this. Import progress is a full replacement after confirmation. Use Undo immediately or restore an exported backup if needed. To roll back the application after writing course fields, first restore a pre-upgrade backup in this version.
+
+Run npm test for scheduling, configuration and migration checks. For the multi-course browser check use the mock build described above, then run python checks/courses.py. The tests use simulated Supabase responses.
 
 ## Version 2 format
 
-See courses/sql.json for a compact example and courses/ai-agents.json for a full curriculum. The copyable prompt in Add includes field rules. IDs are lowercase slugs beginning with a letter. The top-level object includes version 2, id, title and a nonempty tasks array. Optional provider, resources, milestones and calendar apply to this plan.
+See courses/sql.json for a compact example and courses/ai-agents.json for a full curriculum. The copyable prompt in Add includes field rules. IDs are lowercase slugs beginning with a letter. The top-level object includes version 2, id, title and a nonempty tasks array. Optional provider, resources, courses, milestones and calendar apply to this plan.
+
+- courses is a nonempty array of objects with a unique id, title and optional provider. Each task or milestone can carry a course field referencing one of these IDs. Omit the field for shared work. Every milestone and its members must have matching ownership. Every course needs at least one task. IDs of tasks and milestones are unique across the plan. A flat file remains valid for a single course. See courses/ai-agents.json for an interleaved plan and courses/sql.json for a standalone course.
 
 - calendar.minutes is 10–480, default 90. calendar.days lists ascending weekdays 1 through 7, Monday through Sunday. The default is 1–6.
 - resources maps display names to HTTP or HTTPS URLs. Only use links you trust. Config is parsed as data. No model is called by the app.
 - Each task needs id, title, type, minutes and prerequisites. Dependencies reference task IDs. Forward references work. Multiple short tasks can share one day. Lectures and videos must fit one sitting. Other work is divided into roughly equal sessions up to the daily budget, each requiring the preceding part. exclusive reserves a full study day. Optional fields are description, label, phase, milestone, url and resources (an array of resource names).
-- Milestones group tasks into contiguous blocks. Each needs id, kind, title and prerequisites. Each must have at least one member task. Milestone prerequisites apply to every member. Optional fields are description, label, estimates (a problem-to-minutes map), start and due (YYYY-MM-DD), buffer and final. A buffer reserves the last study day of the week when feasible. A final milestone depends on all work outside it. The planner rejects dependency cycles and contradictory block ordering.
+- Milestones group tasks into contiguous blocks. Each needs id, kind, title and prerequisites. Each must have at least one member task. Milestone prerequisites apply to every member. Optional fields are description, label, estimates (a problem-to-minutes map), start and due (YYYY-MM-DD), buffer and final. A buffer reserves the last study day of the week when feasible. A final milestone depends on the other tasks in its course, or on every other task when it is shared. The planner rejects dependency cycles and contradictory block ordering.
 - Limits are 1500 tasks and 4000 sessions per plan. The browser's local storage quota also applies.
 
 ## Code
 
-src/engine.js handles validation, dependencies and scheduling. src/store.js provides config updates and legacy migration. src/Importer.jsx builds prompts and previews. src/main.jsx contains the dashboard, saved plan switcher and dialogs. engine.test.js contains regression tests.
+src/courses.js and src/CourseViews.jsx implement selection, composition and per-course views. src/engine.js handles validation, dependencies and scheduling. src/store.js provides config updates and legacy migration. src/Importer.jsx builds prompts and previews. src/main.jsx contains the dashboard, saved plan switcher and dialogs. engine.test.js contains regression tests.

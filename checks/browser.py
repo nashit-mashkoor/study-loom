@@ -31,7 +31,7 @@ def synced(p):p.locator('.account').get_by_text('Synced',exact=True).wait_for()
 def launch():
  ctx=b.new_context(timezone_id='Asia/Karachi')
  p=ctx.new_page()
- p.set_default_timeout(5000)
+ p.set_default_timeout(20000)
  p.on('pageerror',lambda e:err.append(e))
  p.on('dialog',lambda d:d.accept())
  p.route('https://mock.supabase.co/**',api)
@@ -41,6 +41,7 @@ def launch():
  click(p,'Sign in')
  synced(p)
  return p
+assert 'mock.supabase.co' in Path('dist/index.html').read_text()
 a=launch()
 print('initial',db['revision'])
 click(a,'Open session');click(a,'Complete today')

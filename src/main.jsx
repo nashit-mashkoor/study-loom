@@ -199,7 +199,16 @@ function Link({ name, href }) {
     </a>
   );
 }
-const pages = ["Overview", "Milestones", "Resources", "History", "Add"];
+import { Shelf, Courses } from "./CourseViews";
+import { summarize, withCourses } from "./courses";
+const pages = [
+  "Overview",
+  "Courses",
+  "Milestones",
+  "Resources",
+  "History",
+  "Add",
+];
 import { Account } from "./Cloud";
 function App({ cloud }) {
   const [db, set] = useState(() => cloud?.db || initial()),
@@ -211,10 +220,25 @@ function App({ cloud }) {
     [q, search] = useState(""),
     [filter, choose] = useState(""),
     [saved, signal] = useState(true);
-  const p = db.plans[db.active],
-    c = p.config,
+  const [selected, select] = useState(null),
+    [initialMode, mode] = useState("Build plan"),
+    [courseFilter, filterCourse] = useState("*");
+  const raw = db.plans[db.active],
+    c = React.useMemo(() => withCourses(raw.config), [raw.config]),
+    p = React.useMemo(() => ({ ...raw, config: c }), [raw, c]),
     plan = React.useMemo(() => schedule(p, t), [p, t]),
     { all, stats, dates, sorted, next, finish, completed, sessions } = plan;
+  const courseList = summarize(p, plan),
+    courseName = (x) =>
+      c.courses.find((o) => o.id === x.course)?.title || "Shared coursework";
+  function add(m) {
+    go("Add");
+    mode(m);
+  }
+  function showCourse(id) {
+    go("Courses");
+    select(id);
+  }
   const cal = calendar(c),
     weekLabel =
       cal.days.join() === "1,2,3,4,5,6"
@@ -285,6 +309,9 @@ function App({ cloud }) {
   }
   function go(x) {
     nav(x);
+    select(null);
+    filterCourse("*");
+    mode("Build plan");
     open(null);
     move(null);
     choose("");
@@ -322,6 +349,7 @@ function App({ cloud }) {
           <small>
             {[
               fmt(dates[k]),
+              courseName(x),
               x.label,
               x.phase,
               type(x),
@@ -373,8 +401,8 @@ function App({ cloud }) {
         <button className="assignHead" onClick={() => open(g.id)}>
           <span className="fill">
             <small>
-              {g.label || g.kind} · {g.items.length - g.open.length}/
-              {g.items.length} sessions
+              {courseName(g)} · {g.label || g.kind} ·{" "}
+              {g.items.length - g.open.length}/{g.items.length} sessions
             </small>
             <strong>{g.title}</strong>
           </span>
@@ -406,7 +434,15 @@ function App({ cloud }) {
           <Link key={n} name={n} href={c.resources[n]} />
         ))}
         {urls.map((u) => (
-          <Link key={u} name="Open resource" href={u} />
+          <Link
+            key={u}
+            name={
+              urls.length > 1
+                ? items.find((x) => x.url === u)?.title
+                : "Open resource"
+            }
+            href={u}
+          />
         ))}
       </div>
     );
@@ -414,8 +450,18 @@ function App({ cloud }) {
   const catalog = sorted.filter(
     (x) =>
       (page !== "History" || done(p, x.sid)) &&
+      (courseFilter === "*" || (x.course || "") === courseFilter) &&
       (!filter || type(x) === filter) &&
-      [x.title, x.label, x.phase, x.id, x.description, p.n[x.sid], type(x)]
+      [
+        courseName(x),
+        x.title,
+        x.label,
+        x.phase,
+        x.id,
+        x.description,
+        p.n[x.sid],
+        type(x),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q.toLowerCase()),
@@ -500,7 +546,7 @@ function App({ cloud }) {
               {page === "Overview"
                 ? c.title
                 : page === "Add"
-                  ? "Add a plan or tasks"
+                  ? "Plan builder"
                   : page}
             </h1>
           </div>
@@ -512,15 +558,34 @@ function App({ cloud }) {
         </div>
         {page === "Add" && (
           <Importer
+            key={db.active + "-" + initialMode}
+            initialMode={initialMode}
             p={p}
             plans={db.plans}
             t={t}
             apply={(candidate, adding) => {
+              if (adding) download("studyloom-before-change-backup", db);
               change((v, d) => {
                 if (adding) d.plans[d.active] = candidate;
                 else d.active = d.plans.push(candidate) - 1;
               });
               go("Overview");
+            }}
+          />
+        )}
+        {page === "Courses" && (
+          <Courses
+            {...{
+              p,
+              plan,
+              courses: courseList,
+              row,
+              card,
+              links,
+              add,
+              selected,
+              select,
+              open,
             }}
           />
         )}
@@ -543,7 +608,7 @@ function App({ cloud }) {
                     <>
                       <div className="meta">
                         <Clock />
-                        {next.minutes} min · {type(next)}{" "}
+                        {next.minutes} min · {type(next)} · {courseName(next)}{" "}
                         {next.label && " · " + next.label}
                       </div>
                       <div className="buttons">
@@ -646,6 +711,11 @@ function App({ cloud }) {
               </section>
             </div>
             <aside>
+              <Shelf
+                courses={courseList}
+                add={() => add("Add course")}
+                select={showCourse}
+              />
               <section className="timeline">
                 <div className="between">
                   <h3>Milestones</h3>
@@ -687,17 +757,38 @@ function App({ cloud }) {
             </aside>
           </div>
         )}
+        {["Resources", "History", "Milestones"].includes(page) && (
+          <div className="switches courseFilters">
+            {[{ id: "*", title: "All courses" }, ...courseList].map((o) => (
+              <button
+                key={o.id}
+                aria-pressed={courseFilter === o.id}
+                className={courseFilter === o.id ? "primary" : "outline"}
+                onClick={() => filterCourse(o.id)}
+              >
+                {o.title}
+              </button>
+            ))}
+          </div>
+        )}
         {page === "Milestones" && (
           <div className="cards">
-            {stats.map((g) => (
-              <section key={g.id} className="pad">
-                {card(g)}
-                {links(g.items)}
-              </section>
-            ))}
-            {!stats.length && (
+            {stats
+              .filter(
+                (g) =>
+                  courseFilter === "*" || (g.course || "") === courseFilter,
+              )
+              .map((g) => (
+                <section key={g.id} className="pad">
+                  {card(g)}
+                  {links(g.items)}
+                </section>
+              ))}
+            {!stats.some(
+              (g) => courseFilter === "*" || (g.course || "") === courseFilter,
+            ) && (
               <p>
-                No milestones in this configuration. All tasks are in Resources.
+                No milestones for this selection. All tasks are in Resources.
               </p>
             )}
           </div>
@@ -724,17 +815,25 @@ function App({ cloud }) {
             </div>
             {page === "Resources" && (
               <details>
-                <summary>All course links</summary>
-                <div className="links">
-                  {Object.entries(c.resources || {}).map(([k, v]) => (
-                    <Link key={k} name={k} href={v} />
-                  ))}
-                  {c.tasks
-                    .filter((x) => x.url)
-                    .map((x) => (
-                      <Link key={x.id} name={x.title} href={x.url} />
-                    ))}
-                </div>
+                <summary>Course links</summary>
+                {courseFilter !== "*" ? (
+                  links(
+                    c.tasks.filter((x) => (x.course || "") === courseFilter),
+                  )
+                ) : (
+                  <>
+                    <div className="links">
+                      {Object.entries(c.resources || {}).map(([k, v]) => (
+                        <Link key={k} name={k} href={v} />
+                      ))}
+                      {c.tasks
+                        .filter((x) => x.url)
+                        .map((x) => (
+                          <Link key={x.id} name={x.title} href={x.url} />
+                        ))}
+                    </div>
+                  </>
+                )}
               </details>
             )}
             {catalog.length ? (
@@ -781,6 +880,7 @@ function App({ cloud }) {
                     "Replace all saved plans with this backup? Export current progress first to keep a copy.",
                   )
                 ) {
+                  download("studyloom-before-restore-backup", db);
                   remember(db);
                   save(value);
                   go("Overview");
@@ -797,7 +897,8 @@ function App({ cloud }) {
           {a ? (
             <>
               <span className="eyebrow">
-                {a.label || type(a)} · {fmt(dates[a.sid], true)}
+                {courseName(a)} · {a.label || type(a)} ·{" "}
+                {fmt(dates[a.sid], true)}
               </span>
               <h2>{a.title}</h2>
               <p>

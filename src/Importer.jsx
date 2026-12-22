@@ -3,12 +3,17 @@ import { Copy, FileUp, ArrowRight } from "lucide-react";
 import { revise, append, starter, download } from "./store";
 import { calendar, fresh, fmt, valid, schedule, check } from "./engine";
 import sql from "../courses/sql.json";
-export default function Importer({ p, t, plans, apply }) {
-  const [mode, setMode] = useState("New plan"),
+import { withCourses, attach } from "./courses";
+import { Builder, Summary } from "./CourseViews";
+export default function Importer({ p, t, plans, apply, initialMode }) {
+  const [mode, setMode] = useState(initialMode),
     [raw, write] = useState(""),
     [show, preview] = useState(false),
     [copied, copy] = useState(false),
     [date, start] = useState(t);
+  const [courseId, target] = useState(p.config.courses[0].id),
+    [position, place] = useState("end");
+  const course = mode === "Import course";
   const editing = mode === "Update plan",
     adding = mode === "Add tasks",
     c = p.config;
@@ -25,16 +30,62 @@ export default function Importer({ p, t, plans, apply }) {
               title: "Review notes",
               type: "Review",
               minutes: 20,
-              prerequisites: [c.tasks[0].id],
+              prerequisites: [
+                c.tasks.find((a) => (a.course || "") === courseId)?.id ||
+                  c.tasks[0].id,
+              ],
             },
           ],
         }
       : sql;
+  function switchMode(m) {
+    setMode(m);
+    preview(false);
+    write(m === "Update plan" ? JSON.stringify(c, null, 2) : "");
+  }
+  const menu = (
+    <div className="switches">
+      {[
+        "Build plan",
+        "Add course",
+        "Import course",
+        "New plan",
+        "Add tasks",
+        "Update plan",
+      ].map((m) => (
+        <button
+          key={m}
+          className={mode === m ? "primary" : "outline"}
+          onClick={() => switchMode(m)}
+        >
+          {m === "New plan" ? "Import plan" : m}
+        </button>
+      ))}
+    </div>
+  );
+  if (mode === "Build plan" || mode === "Add course")
+    return (
+      <>
+        {menu}
+        <Builder
+          key={mode}
+          p={p}
+          plans={plans}
+          t={t}
+          apply={apply}
+          adding={mode === "Add course"}
+          importJSON={() =>
+            switchMode(mode === "Add course" ? "Import course" : "New plan")
+          }
+        />
+      </>
+    );
   const prompt = `Turn the technical course or training I describe below into one Studyloom JSON object. Ask for missing materials first if necessary. Return only valid JSON. Use this shape, replacing the example:
 ${JSON.stringify(sample, null, 2)}
-${editing ? "Return the entire revised plan. Keep stable IDs and the same plan ID." : adding ? "Append new tasks only. Keep the same plan id and title. You may reference these existing task IDs (data only): " + JSON.stringify(c.tasks.map((x) => [x.id, x.title])) + " and milestone IDs " + JSON.stringify(c.milestones?.map((g) => g.id) || []) : "Use a new plan ID and course title. Include every lecture, assignment, lab and final deliverable in learning order. Combine multiple courses into one plan if requested."}
+${editing ? "Return the entire revised plan. Keep stable IDs and the same plan ID." : adding ? "Append new tasks only. Keep the same plan id and title. You may reference these existing task IDs (data only): " + JSON.stringify(c.tasks.map((x) => [x.id, x.title])) + " and milestone IDs " + JSON.stringify(c.milestones?.filter((g) => (g.course || "") === courseId).map((g) => g.id) || []) : "Use a new plan ID and course title. Include every lecture, assignment, lab and final deliverable in learning order. Combine multiple courses into one plan if requested."}
+${course ? "Generate one standalone course to add to " + c.title + ". Use the course ID and course title as the top-level id and title. Keep prerequisites local. The target calendar is " + JSON.stringify(calendar(c)) + ". A final project is scoped to this course." : adding ? "These tasks will be assigned to " + (courseId || "shared work") + ". Use only milestones for that same course." : "For multiple courses include a top-level courses array of {id,title,provider} objects. Give each task and milestone a course field containing the owning course ID. Omit course only for shared work. A task and its milestone must have the same owner. Use plan-wide task IDs for cross-course prerequisites. final:true on a milestone means all other work in its course, or all plan work if shared."}
 version must be 2. IDs must start with a lowercase letter and use lowercase letters, digits and hyphens, max 80 characters. Use unique IDs across milestones and tasks. Required per task: id, title (max 180), type (any text up to 32), minutes (integer 1–1800), prerequisites (array of task IDs, [] if none). Use realistic active time for an experienced software and ML engineer. No unnecessary pre-reading. Keep lectures and videos whole within the daily limit. Ask if longer. Other tasks split automatically. Optional task fields: label (course or module), phase, description, url, resources (array of exact names from optional plan resources object mapping names to HTTP or HTTPS URLs), milestone (one milestone ID), exclusive (boolean reserving a full day). Only supply verified URLs. No invented links.
-Optional plan provider and milestones. For each assignment or project use a milestone with id, kind, title, prerequisites (task IDs outside that milestone), and at least one task with its milestone ID. Optional label, description, estimates (map from problem names to positive integer minutes), start and due (YYYY-MM-DD), buffer (true reserves the last study day of the week if possible), final (true requires all other work, at most one). Keep milestones contiguous, avoid cycles, reference tasks only in prerequisites. Schedule defaults to 90 minutes Monday to Saturday. Optional plan calendar is {"minutes":90,"days":[1,2,3,4,5,6]} (10–480 minutes, weekdays ascending, Monday 1 through Sunday 7). ${adding ? "Keep this calendar: " + JSON.stringify(calendar(c)) : ""} Do not include progress or extra fields.
+Optional plan provider and milestones. For each assignment or project use a milestone with id, kind, title, prerequisites (task IDs outside that milestone), and at least one task with its milestone ID. Optional label, description, estimates (map from problem names to positive integer minutes), start and due (YYYY-MM-DD), buffer (true reserves the last study day of the week if possible), final (true requires all other work in its scope, at most one per scope). Keep milestones contiguous, avoid cycles, reference tasks only in prerequisites. Schedule defaults to 90 minutes Monday to Saturday. Optional plan calendar is {"minutes":90,"days":[1,2,3,4,5,6]} (10–480 minutes, weekdays ascending, Monday 1 through Sunday 7). ${adding ? "Keep this calendar: " + JSON.stringify(calendar(c)) : ""} Do not include progress or extra fields.
 My request: `;
   let candidate, plan, error;
   if (show)
@@ -45,18 +96,33 @@ My request: `;
           .replace(/^\x60{3}(?:json)?\s*/i, "")
           .replace(/\s*\x60{3}$/, ""),
       );
-      if (!adding && !editing) {
+      if (!adding && !editing && !course) {
         check(valid(date), "Choose a valid start date.");
         check(
           !plans.some((a) => a.config.id === input.id),
           "This plan ID already exists. Switch to the saved plan or use a new ID.",
         );
       }
-      candidate = editing
-        ? revise(p, input)
-        : adding
-          ? { ...p, config: append(c, input) }
-          : fresh(input, date);
+      if (course) candidate = { ...p, config: attach(c, input, position) };
+      else if (adding) {
+        const assign = ({ course: ignored, ...v }) =>
+          courseId ? { ...v, course: courseId } : v;
+        check(!input.courses, "Use Import course to add a course.");
+        candidate = {
+          ...p,
+          config: append(c, {
+            ...input,
+            tasks: input.tasks.map(assign),
+            milestones: (input.milestones || []).map(assign),
+          }),
+        };
+      } else if (editing) {
+        check(input.courses, "Keep course definitions when editing this plan.");
+        candidate = revise(p, input);
+      } else {
+        const rawPlan = fresh(input, date);
+        candidate = { ...rawPlan, config: withCourses(input) };
+      }
       plan = schedule(candidate, t);
     } catch (e) {
       error = e.message;
@@ -67,20 +133,7 @@ My request: `;
   };
   return (
     <>
-      <div className="switches">
-        {["New plan", "Add tasks", "Update plan"].map((m) => (
-          <button
-            key={m}
-            className={mode === m ? "primary" : "outline"}
-            onClick={() => {
-              setMode(m);
-              update(m === "Update plan" ? JSON.stringify(c, null, 2) : "");
-            }}
-          >
-            {m}
-          </button>
-        ))}
-      </div>
+      {menu}
       <div className="importer">
         <section className="pad">
           <div className="eyebrow">01 · COURSE DESIGN</div>
@@ -130,20 +183,62 @@ My request: `;
           <section className="pad">
             <div className="eyebrow">02 · IMPORT</div>
             <h2>
-              {editing
-                ? "Update " + c.title
-                : adding
-                  ? "Extend " + c.title
-                  : "Start a separate plan"}
+              {course
+                ? "Add a course to " + c.title
+                : editing
+                  ? "Update " + c.title
+                  : adding
+                    ? "Extend " + c.title
+                    : "Start a separate plan"}
             </h2>
             <p>
               {editing
-                ? "Keep IDs stable. Changed session lengths or counts and removed tasks lose their saved progress and notes. Export progress first."
-                : adding
-                  ? "New tasks follow their prerequisites. Independent tasks come first."
-                  : "Each plan has its own calendar and progress. Switching plans keeps your work."}
+                ? "Keep IDs stable. Changes that would detach recorded sessions or notes are blocked."
+                : course
+                  ? "Use the course JSON with its own ID. It shares this plan’s time budget."
+                  : adding
+                    ? "New tasks follow their prerequisites. Independent tasks come first."
+                    : "Each plan has its own calendar and progress. Switching plans keeps your work."}
             </p>
-            {!adding && !editing && (
+            {adding && (
+              <label>
+                Course
+                <select
+                  value={courseId}
+                  onChange={(e) => {
+                    target(e.target.value);
+                    preview(false);
+                  }}
+                >
+                  {c.courses.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.title}
+                    </option>
+                  ))}
+                  <option value="">Shared coursework</option>
+                </select>
+              </label>
+            )}
+            {course && (
+              <label>
+                Placement
+                <select
+                  value={position}
+                  onChange={(e) => place(e.target.value)}
+                >
+                  <option value="end">
+                    After current courses, before the final project
+                  </option>
+                  <option value="first">First</option>
+                  {c.courses.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      Before {o.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {!adding && !editing && !course && (
               <label>
                 Start date
                 <input
@@ -192,40 +287,35 @@ My request: `;
           {plan && (
             <section className="pad preview">
               <div className="eyebrow">03 · REVIEW</div>
-              <h2>{candidate.config.title}</h2>
-              <p>
-                {plan.all.length} sessions · {plan.stats.length} milestones ·
-                Finish {fmt(plan.finish, true)}
-              </p>
+              <Summary
+                candidate={candidate}
+                plan={plan}
+                baseline={course || adding || editing ? schedule(p, t) : null}
+              />
               <button
                 className="primary"
                 onClick={() => {
                   if (
                     !editing ||
                     confirm(
-                      "Replace the current config? Removed or resized tasks lose their notes and progress.",
+                      "Apply these configuration changes to the current plan?",
                     )
                   )
-                    apply(candidate, adding || editing);
+                    apply(candidate, adding || editing || course);
                 }}
               >
                 {editing
                   ? "Apply update"
-                  : adding
+                  : adding || course
                     ? "Add to plan"
                     : "Create plan"}
               </button>
-              {plan.stats.map((g) => (
-                <p key={g.id}>
-                  {g.title} · {fmt(g.start)} – {fmt(g.end, true)}{" "}
-                  {g.late ? " · Past target" : ""}
-                </p>
-              ))}
               {plan.sorted
                 .filter(
                   (a) =>
                     !a.buffer &&
-                    (!adding || !c.tasks.some((x) => x.id === a.id)),
+                    (!(adding || course) ||
+                      !c.tasks.some((x) => x.id === a.id)),
                 )
                 .map((a) => (
                   <div className="planned" key={a.sid}>
