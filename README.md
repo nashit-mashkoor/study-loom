@@ -4,9 +4,9 @@ Studyloom saves the full planner to a private Supabase row for each signed-in us
 
 ## Automatic production deployment
 
-[Studyloom CI and Vercel deployment](https://github.com/compsci4104/study-loom/actions/workflows/production.yml) tests and builds each branch push on Node 24. Only the latest successful main commit can deploy to production. The workflow also supports a manual run on main.
+[Studyloom CI and Vercel deployment](https://github.com/nashit-mashkoor/study-loom/actions/workflows/production.yml) tests and builds each branch push on Node 24. Only the latest successful main commit can deploy to production. The workflow also supports a manual run on main.
 
-Create a [Vercel token](https://vercel.com/account/tokens) scoped to the team that owns Studyloom, with access to read aliases, project settings and domains and deploy to production. Save it as **VERCEL_TOKEN** in [GitHub Actions repository secrets](https://github.com/compsci4104/study-loom/settings/secrets/actions/new). Keep it out of Git and chat. Select **Run workflow** on **main** after saving the token.
+Create a [Vercel token](https://vercel.com/account/tokens) scoped to the team that owns Studyloom, with access to read aliases, project settings and domains and deploy to production. Save it as **VERCEL_TOKEN** in [GitHub Actions repository secrets](https://github.com/nashit-mashkoor/study-loom/settings/secrets/actions/new). Keep it out of Git and chat. Select **Run workflow** on **main** after saving the token.
 
 This is the only required repository secret. The runner discovers the project and owner IDs through the Vercel API and checks that study.nashit.dev is a verified production domain for that project. If lookup fails the job stops before deploying.
 
