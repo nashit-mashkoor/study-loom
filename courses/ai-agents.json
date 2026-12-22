@@ -1,0 +1,2478 @@
+{
+  "version": 2,
+  "id": "ai-agents",
+  "title": "AI agents",
+  "calendar": {
+    "minutes": 90,
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "provider": "Stanford CS329Z + CMU 11-768",
+  "resources": {
+    "Stanford syllabus": "https://cs329z.stanford.edu/",
+    "CMU syllabus": "https://www.cmu-agents.com/",
+    "CMU chapters": "https://youtubecollector.com/lectures/carnegie-mellon-university-11-768",
+    "Coursework": "https://cs329z.stanford.edu/logistics.html",
+    "Paper brief": "https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf",
+    "Student talks": "https://cs329z.stanford.edu/paper-videos.html",
+    "Peer tasks": "https://github.com/cs329z/hw2-submissions",
+    "Stanford project": "https://cs329z.stanford.edu/project.html",
+    "CMU project": "https://www.cmu-agents.com/",
+    "CMU A1": "https://github.com/cmu-agents/assignment-1/blob/main/ASSIGNMENT.md",
+    "CMU repo 1": "https://github.com/cmu-agents/assignment-1",
+    "CMU A2": "https://github.com/cmu-agents/assignment-2/blob/main/ASSIGNMENT.md",
+    "CMU repo 2": "https://github.com/cmu-agents/assignment-2",
+    "CMU A3": "https://github.com/cmu-agents/assignment-3/blob/main/ASSIGNMENT.md",
+    "CMU repo 3": "https://github.com/cmu-agents/assignment-3",
+    "Stanford A1": "https://github.com/cs329z/assignment1-harness/blob/main/cs329z_assignment1_harness.pdf",
+    "Stanford repo 1": "https://github.com/cs329z/assignment1-harness",
+    "Stanford A2": "https://github.com/cs329z/assignment2-evals/blob/main/cs329z_assignment2_evaluation.pdf",
+    "Stanford repo 2": "https://github.com/cs329z/assignment2-evals",
+    "Stanford L1": "https://www.youtube.com/watch?v=DGI4vucR71w",
+    "CMU L1": "https://www.youtube.com/watch?v=UwfjzyLnvMg",
+    "Stanford L2": "https://www.youtube.com/watch?v=Vr1NzH8bT44",
+    "Stanford L3": "https://www.youtube.com/watch?v=psLc-46GqY0",
+    "Stanford L4": "https://www.youtube.com/watch?v=s0S38lz6O7M",
+    "CMU L2": "https://www.youtube.com/watch?v=jXChFB4JSyw",
+    "CMU L3": "https://www.youtube.com/watch?v=AiwCCvFW1uE",
+    "Stanford L7": "https://www.youtube.com/watch?v=qh5tP6PBZ6U",
+    "CMU L4": "https://www.youtube.com/watch?v=6zigF2a-2Pw",
+    "Stanford L6": "https://www.youtube.com/watch?v=JC_pLC5EX_w",
+    "CMU L5": "https://www.youtube.com/watch?v=S8v-dR4s29M",
+    "Stanford L5": "https://www.youtube.com/watch?v=q0Q-Hy8TTps",
+    "CMU L15": "https://www.youtube.com/watch?v=qX8_ct9cqC0",
+    "Stanford L8": "https://www.youtube.com/watch?v=TlX_ft_PQIM",
+    "CMU L18": "https://www.youtube.com/watch?v=t3zeTlQBt3Y",
+    "CMU L6": "https://www.youtube.com/watch?v=1BWeH1oOM7k",
+    "Stanford L18": "https://www.youtube.com/watch?v=kx6314HoVPI",
+    "CMU L14": "https://www.youtube.com/watch?v=VAzZkT68h2Q",
+    "CMU L7": "https://www.youtube.com/watch?v=MK6C7c3797Q",
+    "CMU L10": "https://www.youtube.com/watch?v=nKUBrXFQBUM",
+    "Stanford L10": "https://www.youtube.com/watch?v=7GW-9ug2nvw",
+    "Stanford L11": "https://www.youtube.com/watch?v=HbgZFwWj4vY",
+    "Stanford L12": "https://www.youtube.com/watch?v=y2cwbmOy12U",
+    "Stanford L13": "https://www.youtube.com/watch?v=_iVIugwpiUI",
+    "Stanford L15": "https://www.youtube.com/watch?v=J61-q-mk9y0",
+    "Stanford L16": "https://www.youtube.com/watch?v=heiGKFgvJvk",
+    "CMU L13": "https://www.youtube.com/watch?v=Mbonnq-PUGM",
+    "Stanford L17": "https://www.youtube.com/watch?v=svGRZtwuUs4",
+    "CMU L22": "https://www.youtube.com/watch?v=Npwta2MZFEk",
+    "CMU L17": "https://www.youtube.com/watch?v=rhj9AdsWDYM",
+    "CMU L19": "https://www.youtube.com/watch?v=BpIVqnbSwuM",
+    "Stanford L19": "https://www.youtube.com/watch?v=qGPH0rxoBwE",
+    "Stanford L14": "https://www.youtube.com/watch?v=aDHf1r6ZZRA",
+    "Stanford L9": "https://www.youtube.com/watch?v=e_m99aR7_3Q",
+    "CMU L8": "https://www.youtube.com/watch?v=O3HSU0AoILc",
+    "CMU L9": "https://www.youtube.com/watch?v=paAcPaaYZGM",
+    "CMU L11": "https://www.youtube.com/watch?v=jKx7_fOZRzg",
+    "CMU L12": "https://www.youtube.com/watch?v=dwR6NP9nI-8",
+    "CMU L20": "https://www.youtube.com/watch?v=0ju3yJP47JM",
+    "CMU L21": "https://www.youtube.com/watch?v=ynZna2zE-Dk",
+    "CMU grading slides": "https://www.cmu-agents.com/slides/lecture-01-agents.pdf#page=36",
+    "ICLR template": "https://www.overleaf.com/latex/templates/template-for-iclr-2025-conference-submission/gqzkdyycxtvt"
+  },
+  "milestones": [
+    {
+      "id": "cmu-a1",
+      "title": "Chess agent and coding tools",
+      "label": "CMU A1",
+      "kind": "Assignment",
+      "description": "Trace a tool call, recover from a malformed response, preserve recent actions during compaction and replay a patch safely.",
+      "prerequisites": [
+        "course-0",
+        "course-1",
+        "course-2",
+        "course-4",
+        "course-5",
+        "course-6",
+        "course-8",
+        "course-9",
+        "course-10",
+        "course-12",
+        "course-16",
+        "course-17",
+        "course-19",
+        "course-20"
+      ],
+      "buffer": true,
+      "estimates": {
+        "Setup": 35,
+        "§1.1": 45,
+        "§1.2": 55,
+        "§1.3": 30,
+        "§1.4": 35,
+        "§1.5": 50,
+        "§2": 115,
+        "§3.1": 50,
+        "§3.2": 45,
+        "§3.3": 35,
+        "§3.4": 50,
+        "§3.5": 35,
+        "Checks": 40,
+        "Package": 25,
+        "Recall": 15
+      }
+    },
+    {
+      "id": "stanford-a1",
+      "title": "Cardinal Energy harness",
+      "label": "Stanford A1",
+      "kind": "Assignment",
+      "description": "Implement retrieval, memory, confirmation and safety checks. Explain what a simulated user and an evaluator each do.",
+      "prerequisites": [
+        "course-2",
+        "course-3",
+        "course-4",
+        "course-5",
+        "course-6",
+        "course-7",
+        "course-8",
+        "course-9",
+        "course-12",
+        "course-13",
+        "course-14",
+        "course-15"
+      ],
+      "buffer": true,
+      "estimates": {
+        "Setup": 20,
+        "P1": 25,
+        "P2": 40,
+        "P3": 55,
+        "P4": 75,
+        "P5": 35,
+        "P6": 40,
+        "P7": 65,
+        "P8": 15,
+        "P9": 50,
+        "P10": 40,
+        "P11": 70,
+        "P12": 60,
+        "P13": 55,
+        "P14": 35,
+        "P15": 55,
+        "P16": 60,
+        "P17": 95,
+        "Checks": 45
+      }
+    },
+    {
+      "id": "stanford-a2",
+      "title": "Harbor benchmark design",
+      "label": "Stanford A2",
+      "kind": "Assignment",
+      "description": "Define an environment, oracle, verifier and scorer. Explain what the three benchmark runs demonstrate. Docker and Harbor setup are part of the assignment.",
+      "prerequisites": [
+        "course-14",
+        "course-15",
+        "course-16",
+        "course-17",
+        "course-18",
+        "course-19",
+        "course-48",
+        "course-49"
+      ],
+      "buffer": true,
+      "estimates": {
+        "P1": 15,
+        "P2": 20,
+        "P3": 40,
+        "P4": 35,
+        "P5": 45,
+        "P6": 45,
+        "P7": 90,
+        "§4.1": 70,
+        "§4.2": 175,
+        "§4.3": 70,
+        "§4.4": 90,
+        "§4.5": 35
+      }
+    },
+    {
+      "id": "cmu-a2",
+      "title": "Data visualization validator",
+      "label": "CMU A2",
+      "kind": "Assignment",
+      "description": "Compare chart evidence with labels, measure grader mistakes and validate each Harbor task. The chart-scoring practice session follows the Stanford peer reviews.",
+      "prerequisites": [
+        "course-14",
+        "course-15",
+        "course-18",
+        "course-46",
+        "course-48",
+        "course-49"
+      ],
+      "buffer": true,
+      "estimates": {
+        "Setup": 45,
+        "Part 1": 90,
+        "Part 2": 110,
+        "Part 3": 495,
+        "Part 4": 85,
+        "Report": 50,
+        "Checks": 35
+      }
+    },
+    {
+      "id": "cmu-a3",
+      "title": "Training agents with RL",
+      "label": "CMU A3",
+      "kind": "Assignment",
+      "description": "Explain trajectory masks, reward normalization, stale policy versions and asynchronous queue handling. Check paid compute before live runs.",
+      "prerequisites": [
+        "course-2",
+        "course-5",
+        "course-6",
+        "course-86",
+        "course-87",
+        "course-88",
+        "course-89",
+        "course-90"
+      ],
+      "buffer": true,
+      "estimates": {
+        "Setup": 45,
+        "Part 0": 15,
+        "Part 1": 110,
+        "Part 2": 185,
+        "Part 3": 190,
+        "§4.1": 60,
+        "§4.2": 25,
+        "§4.3": 70,
+        "Part 5": 155,
+        "Report": 105,
+        "Checks": 35
+      }
+    },
+    {
+      "id": "joint-capstone",
+      "title": "Personal assistant study",
+      "label": "Joint capstone",
+      "kind": "Project",
+      "description": "All scheduled lectures, assignments, reviews and training labs come first. Use the same simulator and paired results for both courses.",
+      "prerequisites": [
+        "course-0",
+        "course-1",
+        "course-2",
+        "course-3",
+        "course-4",
+        "course-5",
+        "course-6",
+        "course-7",
+        "course-8",
+        "course-9",
+        "course-10",
+        "course-11",
+        "course-12",
+        "course-13",
+        "course-14",
+        "course-15",
+        "course-16",
+        "course-17",
+        "course-18",
+        "course-19",
+        "course-20",
+        "course-21",
+        "course-22",
+        "course-23",
+        "course-24",
+        "course-25",
+        "course-26",
+        "course-27",
+        "course-28",
+        "course-30",
+        "course-31",
+        "course-32",
+        "course-33",
+        "course-34",
+        "course-35",
+        "course-36",
+        "course-37",
+        "course-38",
+        "course-39",
+        "course-40",
+        "course-42",
+        "course-43",
+        "course-44",
+        "course-45",
+        "course-46",
+        "course-47",
+        "course-48",
+        "course-49",
+        "course-50",
+        "course-51",
+        "course-52",
+        "course-53",
+        "course-84",
+        "course-85",
+        "course-56",
+        "course-57",
+        "course-58",
+        "course-59",
+        "course-60",
+        "course-61",
+        "course-62",
+        "course-63",
+        "course-64",
+        "course-66",
+        "course-67",
+        "course-68",
+        "course-69",
+        "course-70",
+        "course-71",
+        "course-72",
+        "course-73",
+        "course-74",
+        "course-75",
+        "course-76",
+        "course-77",
+        "course-78",
+        "course-79",
+        "course-80",
+        "course-81",
+        "course-82",
+        "course-54",
+        "course-55",
+        "course-86",
+        "course-87",
+        "course-88",
+        "course-89",
+        "course-90",
+        "course-91",
+        "course-92",
+        "course-93",
+        "course-94",
+        "course-95",
+        "course-96",
+        "course-97",
+        "course-98",
+        "course-99",
+        "course-100",
+        "course-101",
+        "course-102",
+        "course-103",
+        "course-104",
+        "course-105",
+        "course-106"
+      ],
+      "buffer": true,
+      "final": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "course-0",
+      "title": "Agentic systems",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L1",
+      "description": "Draw one example each of a pipeline and an agent.",
+      "resources": [
+        "Stanford L1",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-1",
+      "title": "How agents work",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L1",
+      "description": "Trace one observation, decision and action in a voice assistant.",
+      "resources": [
+        "CMU L1",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-2",
+      "title": "LLMs for builders",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L2",
+      "description": "Name two decoding settings that affect a tool call.",
+      "resources": [
+        "Stanford L2",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-3",
+      "title": "Retrieval-augmented generation",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L3",
+      "description": "Sketch retrieval and reranking for a resident query.",
+      "resources": [
+        "Stanford L3",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-4",
+      "title": "Tools and function calling",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L4",
+      "description": "Draft an unambiguous reminder tool schema.",
+      "resources": [
+        "Stanford L4",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-5",
+      "title": "Tool use for language models",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L2",
+      "description": "Add validation and one recoverable error to the schema.",
+      "resources": [
+        "CMU L2",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-6",
+      "title": "Long context",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L3",
+      "description": "Mark which parts of a conversation can be compressed.",
+      "resources": [
+        "CMU L3",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-7",
+      "title": "Memory architectures",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L7",
+      "description": "Classify a fact, a preference and a skill.",
+      "resources": [
+        "Stanford L7",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-8",
+      "title": "Memory and skills",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L4",
+      "description": "Describe how to revoke a persistent instruction.",
+      "resources": [
+        "CMU L4",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-9",
+      "title": "Agent design patterns",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L6",
+      "description": "Choose a workflow or agent for a multi-step request.",
+      "resources": [
+        "Stanford L6",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-10",
+      "title": "Planning and decomposition",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L5",
+      "description": "Sketch a plan for taking and sharing a photo with consent.",
+      "resources": [
+        "CMU L5",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-11",
+      "title": "Frameworks and orchestration",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L5",
+      "description": "Map your harness to LangGraph or DSPy.",
+      "resources": [
+        "Stanford L5",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-12",
+      "title": "Agentic safety",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L13",
+      "description": "List which tools must ask permission.",
+      "resources": [
+        "CMU L13",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-13",
+      "title": "Guardrails",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L17",
+      "description": "Design a test for incorrectly disclosed personal data.",
+      "resources": [
+        "Stanford L17",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-14",
+      "title": "Benchmark design",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L13",
+      "description": "Write one request, environment, stopping rule and scorer.",
+      "resources": [
+        "Stanford L13",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-15",
+      "title": "LLM judges and evaluation infrastructure",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L15",
+      "description": "Identify a case that needs human calibration.",
+      "resources": [
+        "Stanford L15",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-16",
+      "title": "Software development agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L6",
+      "description": "Identify one design choice that helped with the chess repair.",
+      "resources": [
+        "CMU L6",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-17",
+      "title": "SWE-bench",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L16",
+      "description": "Explain what a passing test can miss.",
+      "resources": [
+        "Stanford L16",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-18",
+      "title": "Terminal-Bench",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L10",
+      "description": "Write a task with a verifiable terminal outcome.",
+      "resources": [
+        "Stanford L10",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-19",
+      "title": "Coding agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L18",
+      "description": "Trace a repository task from search to tests.",
+      "resources": [
+        "Stanford L18",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-20",
+      "title": "Building OpenHands",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L14",
+      "description": "Compare the OpenHands runtime with your harness.",
+      "resources": [
+        "CMU L14",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-21",
+      "title": "Setup and prompt",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "35 Setup • Install submodules and run offline tests. Check provider access and budget.\n45 §1.1 • Build prompt history and test tool-call pairing.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-22",
+      "title": "Execution loop",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "55 §1.2 • Implement ReAct, text-only recovery, limits, cleanup and trajectory logging.\n30 §1.3 • Dispatch coding tools and test recoverable failures.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-23",
+      "title": "Skills and patch",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "35 §1.4 • Discover and invoke skills, including missing names.\n50 §1.5 • Run the repair agent, retain the chess patch and replay regression tests.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-24",
+      "title": "Context compaction",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "60 §2 • Implement threshold, summary and history preservation. Test context reduction.\n20 §2 • Launch the baseline and compacted Django trials with separate outputs.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-25",
+      "title": "Compare runs and play",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "35 §2 • Verify the SWE-bench patch and compaction event. Compare token counts in the report.\n50 §3.1 • Register play_move, update state, handle errors and finish a game.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-26",
+      "title": "Observation experiment",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "45 §3.2 • Run all four observation variants and document the comparison.\n35 §3.3 • Add stateless simulate_move and verify the board stays unchanged.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-27",
+      "title": "Sandbox and chess skill",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "50 §3.4 • Connect run_python to the provided sandbox. Verify errors and state refresh.\n35 §3.5 • Capture a skill trajectory with programmatic search and a live move.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-28",
+      "title": "Reproduce and package",
+      "type": "Review",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A1",
+      "description": "40 Checks • Replay both patches and verify saved trajectories and results.\n25 Package • Check both analyses, AI_USAGE.md and the ZIP contents.\n15 Recall • Explain the context policy and dispatch loop without notes.",
+      "resources": [
+        "CMU A1",
+        "CMU repo 1"
+      ],
+      "milestone": "cmu-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-30",
+      "title": "Email pipelines",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "20 Setup • Prepare data, budget and scripted tests.\n25 P1 • Classify priority and test malformed responses.\n40 P2 • Generate and check a daily digest against the 300-word limit.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-31",
+      "title": "Search over email",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "55 P3 • Implement BM25 with the supplied tokenizer. Save a ranking error for the memo.\n30 P4 • Trace a two-hop question and build the first retrieval pass.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-32",
+      "title": "Question answering and registry",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "45 P4 • Complete multi-hop retrieval and answer synthesis. Check live failures.\n35 P5 • Register typed tools, validate calls and preserve read-only metadata.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-33",
+      "title": "Tool protocol and loop",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "40 P6 • Design the wire format. Test parser and formatter round trips.\n45 P7 • Build the agent loop with observations, retries and a stop condition.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-34",
+      "title": "Session and retrieval",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "20 P7 • Test no-call and repeated-call cases.\n15 P8 • Assemble Cardinal tools and verify explicit tool lists.\n50 P9 • Index documents, rank snippets and support bounded reads.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-35",
+      "title": "Terminal and context",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "40 P10 • Connect the supplied terminal and limit output. Record sandbox behavior.\n45 P11 • Implement compaction while retaining the required messages.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-36",
+      "title": "Context and persistence",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "25 P11 • Stress-test long sessions and enforce the token budget.\n60 P12 • Implement recall and storage. Test paired sessions and directory isolation.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-37",
+      "title": "Interaction and guardrails",
+      "type": "Coding",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "55 P13 • Implement modes, approval, denial, steering and clarification.\n35 P14 • Apply deny rules and test untrusted document instructions.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-38",
+      "title": "Simulated evaluation",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "55 P15 • Debug with a slice, then score all 20 conversations. Save the final evaluation.\n30 P16 • Conduct five personal trials covering all required request types. Retain chat logs.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-39",
+      "title": "Evidence and design memo",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "30 P16 • Check answers against sources and finish the one-page field notes.\n55 P17 • Draft memo answers 1–6 with ranking, parsing, retrieval and compaction evidence.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-40",
+      "title": "Memo and clean submission",
+      "type": "Review",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A1",
+      "description": "40 P17 • Answer 7–10 using memory, approval and sandbox evidence. Fit all answers onto two pages.\n45 Checks • Run deterministic and live tests. Package the code, runs and both PDFs without credentials.",
+      "resources": [
+        "Stanford A1",
+        "Stanford repo 1"
+      ],
+      "milestone": "stanford-a1",
+      "exclusive": true
+    },
+    {
+      "id": "course-42",
+      "title": "Harness quiz and comparison",
+      "type": "Quiz",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Coursework",
+      "description": "Use Quiz 1 if available. Otherwise reconstruct both loops from memory, then check tool errors, compaction and termination against your code.",
+      "resources": [
+        "Coursework"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-43",
+      "title": "Orchestration and monitoring",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L15",
+      "description": "Choose three trace events needed to reproduce a failure.",
+      "resources": [
+        "CMU L15",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-44",
+      "title": "Multi-agent systems",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L8",
+      "description": "Draw a single-agent baseline and a supervisor alternative.",
+      "resources": [
+        "Stanford L8",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-45",
+      "title": "Multi-agent interaction",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L18",
+      "description": "Specify what two agents share and where they can disagree.",
+      "resources": [
+        "CMU L18",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-46",
+      "title": "Computer use agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L7",
+      "description": "Describe a UI task where the screen state can mislead the agent.",
+      "resources": [
+        "CMU L7",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-47",
+      "title": "Deep research",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L10",
+      "description": "Draft a stopping rule for a research question.",
+      "resources": [
+        "CMU L10",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-48",
+      "title": "Data for agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L11",
+      "description": "Define a portable trace format.",
+      "resources": [
+        "Stanford L11",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-49",
+      "title": "Data selection and quality",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L12",
+      "description": "Identify duplicates and leakage risks in your benchmark.",
+      "resources": [
+        "Stanford L12",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-50",
+      "title": "Safety session • recording unverified",
+      "type": "Resource check",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L16",
+      "description": "Check the CMU schedule for the session. If released, watch the full video in one sitting within 90 minutes. Otherwise use this slot for a review of permission checks and consent. Mark Substitute if you use the fallback.",
+      "resources": [
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-51",
+      "title": "Trust in AI agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L22",
+      "description": "Choose a test for calibrated confidence.",
+      "resources": [
+        "CMU L22",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-52",
+      "title": "Proactive agents",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L19",
+      "description": "Test one reminder after a restart and an interruption.",
+      "resources": [
+        "Stanford L19",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-53",
+      "title": "Andrew Ng fireside chat",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L14",
+      "description": "Record one product assumption worth testing.",
+      "resources": [
+        "Stanford L14",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-84",
+      "title": "Choose and examine one paper",
+      "type": "Reading",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Paper brief",
+      "description": "Pick a paper from the syllabus, examine the method and main result, then identify one limitation.",
+      "resources": [
+        "Paper brief",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-85",
+      "title": "Prepare the talk",
+      "type": "Presentation",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Paper brief",
+      "description": "Create a short slide sequence showing the problem, approach, evidence and critique.",
+      "resources": [
+        "Paper brief"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-56",
+      "title": "Prepare Harbor",
+      "type": "Coding",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "15 P1 • Verify Docker with the requested container and record answers.\n20 P2 • Set up Harbor, check client access and complete responses.\n40 P3 • Execute the example oracle, inspect artifacts and answer the scaffold questions.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-57",
+      "title": "Two agent benchmarks",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "35 P4 • Run HumanEval with the real agent, save artifacts and answer questions.\n45 P5 • Run SWE-bench Verified and explain the observed trajectory and result.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-58",
+      "title": "Terminal benchmark and analysis",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "45 P6 • Run Terminal-Bench, keep evidence and answer questions, including failures.\n35 P7 • Parse all three trajectories and define three comparable measures.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-59",
+      "title": "Write up the figures",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "55 P7 • Produce three charts and write the measurement, calculation and interpretation for each.\n30 §4.1 • Choose a capability and define an original, testable task.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-60",
+      "title": "Build the benchmark",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "40 §4.1 • Draft the specification and build a reproducible task environment.\n45 §4.2 • Write the oracle solution and run it in the environment.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-61",
+      "title": "Validate the grader",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "55 §4.2 • Implement the verifier and map each check to a stated requirement.\n30 §4.2 • Check oracle reward, invalid outputs and reproducibility.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-62",
+      "title": "Pilot and freeze",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "45 §4.2 • Diagnose unintended shortcuts or ambiguous failures. Fix the task and rerun the oracle.\n35 §4.3 • Freeze the task and launch five independent attempts together. Preserve all outputs.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-63",
+      "title": "Evaluate the five attempts",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "35 §4.3 • Check all five rewards and diagnose failures. Explain whether difficulty is genuine.\n50 §4.4 • Write the task report with the most informative trajectory and all results.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-64",
+      "title": "Reproduction and delivery",
+      "type": "Review",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Stanford A2",
+      "description": "40 §4.4 • Rebuild cleanly and verify oracle reward and saved runs.\n35 §4.5 • Review the rubric, remove placeholders, run check_submission.py and archive the submission.",
+      "resources": [
+        "Stanford A2",
+        "Stanford repo 2"
+      ],
+      "milestone": "stanford-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-66",
+      "title": "Evaluation quiz",
+      "type": "Quiz",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Coursework",
+      "description": "Take Quiz 2 if available. Otherwise explain grader bias, repeated trials and false positives without notes.",
+      "resources": [
+        "Coursework"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-67",
+      "title": "Stanford A2 • Review 1 and begin 2",
+      "type": "Review",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Peer tasks",
+      "description": "Review 1 • 50 min. Check the task, oracle, grader, report and five trajectories against the rubric. Review 2 • 35 min. Inspect the second task and evidence. Use public tasks for self-study.",
+      "resources": [
+        "Peer tasks",
+        "Stanford A2"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-68",
+      "title": "Stanford A2 • Complete the peer reviews",
+      "type": "Review",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Peer tasks",
+      "description": "Complete review 2 in 15 min. Allow 50 min for review 3 and 15 min to export all three reviews to peer_review.pdf. Cite a specific artifact in each review.",
+      "resources": [
+        "Peer tasks",
+        "Stanford A2"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-69",
+      "title": "AI agents for human work",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L17",
+      "description": "Identify a task to delegate and one to retain.",
+      "resources": [
+        "CMU L17",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-70",
+      "title": "Human–AI collaboration",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L19",
+      "description": "Specify when the assistant should request clarification.",
+      "resources": [
+        "CMU L19",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-71",
+      "title": "Practice scoring chart errors",
+      "type": "Practice",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Practice",
+      "description": "10 min • Choose a small synthetic chart. 65 min • Introduce a wrong label and an incorrect value. Compare manual and automated labels in a confusion matrix and compute MCC. 15 min • Explain why accuracy can hide a missed error.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-72",
+      "title": "Baseline and setup",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "45 Setup • Configure the inference endpoint and inspect a seed run. Verify cost controls.\n35 Part 1 • Run the baseline and record all four family MCC scores and macro-MCC.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-73",
+      "title": "Investigate seed errors",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "55 Part 1 • Find two error patterns with two run IDs each. Document evidence and proposed changes.\n30 Part 2 • Implement the first correction in the validator.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-74",
+      "title": "Improve the validator",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "40 Part 2 • Implement the second change and check error schema and execution failures.\n40 Part 2 • Rescore seeds and report changes with concrete error examples.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-75",
+      "title": "Design five tasks",
+      "type": "Planning",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "20 Part 3 • Pick two weak task classes and define measurable acceptance criteria.\n60 Part 3 • Prepare five input sets and descriptors, at least two in each class. Validate them.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-76",
+      "title": "Generate and label",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "25 Part 3 • Start all five tasks across three fixed agents. Save pre-iteration predictions as runs finish.\n40 Part 3 • Inspect the example Harbor oracle and mutant, then set up shared checks.\n20 Part 3 • Label the first three charts with supporting evidence.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-77",
+      "title": "Audit generated charts",
+      "type": "Review",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "65 Part 3 • Review the remaining 12 runs by run ID, checking the chart and trajectory together.\n20 Part 3 • Validate labels, compute scores and record coverage.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-78",
+      "title": "Package tasks 1–2",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "40 Part 3 • Implement the first reference plot and deterministic verifier. Test its reward.\n40 Part 3 • Repeat for task 2 and check task prompts against descriptors.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-79",
+      "title": "Package tasks 3–4",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "40 Part 3 • Implement and verify task 3 with its own reference solution.\n40 Part 3 • Implement and verify task 4. Check that failures identify the violated requirement.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-80",
+      "title": "Finish Harbor checks",
+      "type": "Review",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "40 Part 3 • Add task 5 reference and verifier. Confirm all five oracle rewards.\n45 Part 3 • Build two mutants, one caught and one missed. Explain both results.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-81",
+      "title": "Iterate and compare",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "40 Part 4 • Improve the validator based on authored failures. Rerun both sets.\n45 Part 4 • Compare per-family and macro-MCC, including a false positive and a false negative.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-82",
+      "title": "Report and submission",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A2",
+      "description": "50 Report • Complete the report template, design rationale and reproducibility notes.\n35 Checks • Run the full Harbor submission checks, add AI disclosure and rehearse the quiz.",
+      "resources": [
+        "CMU A2",
+        "CMU repo 2"
+      ],
+      "milestone": "cmu-a2",
+      "exclusive": true
+    },
+    {
+      "id": "course-54",
+      "title": "Record the paper presentation",
+      "type": "Presentation",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Paper brief",
+      "description": "Rehearse, record a 10–15 minute explanation and check audio, references and materials.",
+      "resources": [
+        "Paper brief"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-55",
+      "title": "Review two talks",
+      "type": "Review",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Student talks",
+      "description": "Watch two student presentations. For each, write one strong point, one question and one improvement.",
+      "resources": [
+        "Student talks"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-86",
+      "title": "Agent optimization",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Stanford L9",
+      "description": "Select one prompt change to test on held-out tasks.",
+      "resources": [
+        "Stanford L9",
+        "Stanford syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-87",
+      "title": "Supervised fine-tuning",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L8",
+      "description": "Choose which trajectories belong in the training set.",
+      "resources": [
+        "CMU L8",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-88",
+      "title": "Reinforcement learning basics",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L9",
+      "description": "Calculate the reward for a two-step example.",
+      "resources": [
+        "CMU L9",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-89",
+      "title": "Advanced RL algorithms",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L11",
+      "description": "Explain the role of group baselines in GRPO.",
+      "resources": [
+        "CMU L11",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-90",
+      "title": "RL systems",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L12",
+      "description": "Draw the path from rollout to policy update.",
+      "resources": [
+        "CMU L12",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-91",
+      "title": "Reranking and critic models",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L20",
+      "description": "Score two candidate answers and justify the ranking.",
+      "resources": [
+        "CMU L20",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-92",
+      "title": "Search and planning",
+      "type": "Lecture",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L21",
+      "description": "Set a search budget and compare it with a single rollout.",
+      "resources": [
+        "CMU L21",
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-93",
+      "title": "Guest session • recording unverified",
+      "type": "Resource check",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "CMU L23",
+      "description": "Check the CMU schedule for the session. If released, watch the full video in one sitting within 90 minutes. Otherwise use this slot for a comparison of supervised learning, GRPO and search. Mark Substitute if you use the fallback.",
+      "resources": [
+        "CMU syllabus"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-94",
+      "title": "Check the RL training environment",
+      "type": "Practice",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Practice",
+      "description": "10 min • Check compute requirements. 65 min • Test a tiny local producer and consumer with bounded queues, stale versions and cancellation. 15 min • Set a spending ceiling and list shutdown checks. No live deployment today.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "course-95",
+      "title": "Warmup and backend",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "45 Setup • Verify the mock tests and prepare SkyRL access, logging, budget and shutdown controls.\n15 Part 0 • Trace an episode through the warmup.\n25 Part 1 • Implement grouped advantages and check degenerate groups.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-96",
+      "title": "Trajectory pipeline",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "60 Part 1 • Implement all three data functions, next-token masks, stitching and log probabilities.\n25 Part 1 • Test sequence boundaries, prompt changes and token alignment.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-97",
+      "title": "Synchronous updates",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "35 Part 2 • Implement concurrent group collection and batch construction.\n30 Part 2 • Implement submit_update and verify loss inputs.\n20 Part 2 • Start the synchronous trainer helpers.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-98",
+      "title": "Synchronous training",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "45 Part 2 • Finish the helpers and training loop. Refresh the policy and pass synchronous tests.\n35 Part 2 • Probe the backend and launch p2a and p2b within budget. Save logs.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-99",
+      "title": "Asynchronous collection",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "20 Part 2 • Inspect both curves and compare rewards and updates.\n65 Part 3 • Implement versioned producer workers, bounded queue and stale group filtering.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-100",
+      "title": "Asynchronous learning",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "65 Part 3 • Finish all six methods including updates, evaluation, publication and cleanup.\n20 Part 3 • Run public tests and check worker shutdown and version changes.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-101",
+      "title": "Validate asynchronous runs",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "40 Part 3 • Debug concurrency, run a short probe, then launch p3. Check metrics and save logs.\n40 §4.1 • Launch p41, reuse p2a and p2b and prepare group-size plots.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-102",
+      "title": "Ablations",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "20 §4.1 • Interpret group-size results.\n25 §4.2 • Compare sync and async step times and final success using p2b and p3.\n40 §4.3 • Launch both staleness experiments and inspect their logs.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-103",
+      "title": "Long training run",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "30 §4.3 • Compare both losses using diagnostic plots.\n50 Part 5 • Confirm Number Search stability, budget and monitoring. Launch TextCraft-Synth once and check early metrics.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-104",
+      "title": "Checkpoint evaluation",
+      "type": "Review",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "40 Part 5 • Verify the final checkpoint and serve the adapter for evaluation.\n40 Part 5 • Evaluate medium and hard splits, record results and close unused compute.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-105",
+      "title": "Export and analysis",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "25 Part 5 • Check the required export and model ID. Public upload is a separate choice for self-study.\n60 Report • Assemble all diagnostic plots and discuss each curve, including poor runs.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-106",
+      "title": "Reproducibility and packaging",
+      "type": "Review",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "CMU A3",
+      "description": "45 Report • Finish the PDF and verify the seven runs, configurations, transcripts and results.\n35 Checks • Add AI_USAGE.md, run the package check and record any export requirement still outstanding.",
+      "resources": [
+        "CMU A3",
+        "CMU repo 3"
+      ],
+      "milestone": "cmu-a3",
+      "exclusive": true
+    },
+    {
+      "id": "course-108",
+      "title": "Define the assistant and research question",
+      "type": "Planning",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Scope • Simulate reminders, preference changes and sharing with explicit confirmation for fictional residents. Use a text interface and mock tools.\n35 Hypothesis • Does a supervisor improve success over one agent across sessions at a fixed total token and tool budget? Define a result that would refute it.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Proposal",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-109",
+      "title": "Connect the proposal to prior work",
+      "type": "Reading",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Compare • Read the relevant sections of two studies on personal assistants and multi-agent coordination. Record limitations and citations.\n25 Motivate • Explain who benefits, why an agent is useful and what the controlled test adds.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Proposal",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-110",
+      "title": "Design the experiment",
+      "type": "Planning",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Design • Use six development and 24 held-out cases. Match models, memory, permissions and tools. Plan three runs per condition per held-out case.\n40 Metrics • Define final-state success, unauthorized actions, latency and cost. Estimate spend and define a stop rule.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Proposal",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-111",
+      "title": "Finish the shared proposal",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "60 Draft • Write 1–2 ICLR pages covering motivation, related work, hypothesis, methods and evidence needed.\n25 Check • Include alphabetical references and AI disclosure. Keep a dated proposal for both milestones.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Proposal",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-112",
+      "title": "Implement simulated tools",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Tools • Implement reminder creation and profile updates with deterministic IDs and resettable state.\n40 Safety • Add a dry-run sharing tool that requires confirmation. Test cancellation and ambiguous recipients.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-113",
+      "title": "Build the research environment",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Environment • Create a reproducible two-session simulator. Implement state reset and observation logging.\n35 Verify • Test a stale preference and confirm that resetting the simulator isolates residents. Use synthetic data only.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-114",
+      "title": "Create pilot cases",
+      "type": "Coding",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Data • Write six development scenarios across memory updates, suspended tasks and conflicting instructions.\n35 Labels • Specify expected actions and final states, including abstention and clarification.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-115",
+      "title": "Implement the single agent",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Baseline • Wire a single decision-maker to the common tools, memory and budget.\n30 Test • Capture tokens, latency, final state and error trace on a pilot case.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-116",
+      "title": "Implement the supervisor",
+      "type": "Coding",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Variant • Build a coordinator with two specialists and explicit handoff records.\n35 Fairness • Enforce the same aggregate token and tool budgets across agents and check for hidden extra context.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-117",
+      "title": "Build the paired evaluator",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Score • Define per-case task success and count unsafe or duplicate actions.\n40 Test • Confirm both architectures get identical inputs and that invalid traces fail.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-118",
+      "title": "Run a controlled pilot",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Pilot • Run both conditions on development cases and examine divergent outputs.\n35 Fix • Resolve harness defects and document changes before touching the test set.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "System and pilot",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-119",
+      "title": "Prepare the midpoint repository",
+      "type": "Coding",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "40 README • Document installation, API variables, the demo and the evaluation command.\n35 Verify • Try a clean checkout, fix setup errors and tag the working prototype. Keep a repository link.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Midpoint and check-in",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-120",
+      "title": "Record the midpoint demo",
+      "type": "Presentation",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "30 Script • Show one working task, one restricted action and the evaluation output.\n45 Record • Capture the working prototype, review playback and save the video beside the repository link.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Midpoint and check-in",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-121",
+      "title": "Write the 3–4 page midpoint report",
+      "type": "Writing",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Draft • In ICLR format describe the problem, test environment, data collection, metrics and both architectures.\n35 Finish • Include progress, remaining work, blockers, references and AI disclosure. Link the demo and tagged repository.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Midpoint and check-in",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-122",
+      "title": "Prepare the check-in",
+      "type": "Presentation",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Evidence • Summarize the pilot, progress, blockers, cost forecast and changes to the original plan.\n30 Review • Give a short progress update or self-review. Save decisions and a checklist of remaining work.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Midpoint and check-in",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-123",
+      "title": "Review two midpoint demos",
+      "type": "Review",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Coursework",
+      "description": "Use available class demos or review two local runs of the same system. Score each against its stated goal and document gaps.",
+      "resources": [
+        "Coursework"
+      ],
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-124",
+      "title": "Finalize the test set",
+      "type": "Coding",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Cases • Write 24 independent held-out cases using frozen scenario templates.\n30 Verify • Check expected outcomes independently and exclude development examples from the held-out cases.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-125",
+      "title": "Freeze the analysis plan",
+      "type": "Planning",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Protocol • Version the dataset, two conditions and scoring script. Define missing-run handling.\n30 Audit • Check the total of 144 main trials and projected spend. Keep the primary comparison fixed.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-126",
+      "title": "Collect single-agent results",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Launch • Run three repetitions of 24 tasks with bounded retries and logging.\n35 Inspect • Check completion, termination reasons and resource limits. Flag missing records.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-127",
+      "title": "Collect supervisor results",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Launch • Use the same task IDs, model, tools, seeds where supported and total budgets.\n35 Inspect • Trace handoff failures and flag inconsistent settings.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-128",
+      "title": "Audit paired outcomes",
+      "type": "Review",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Review • Blindly check a sample of successes, failures and disputed pairs.\n35 Correct • Fix only evaluation defects and rescore both conditions. Keep original outputs.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-129",
+      "title": "Estimate the effect",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Analysis • Compute paired differences by case and uncertainty across cases. Keep repeated runs grouped by task.\n35 Summarize • Show reliability, latency and cost together. Include outcomes that contradict the hypothesis.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-130",
+      "title": "Run one ablation",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Ablate • Disable one coordination feature on a predefined subset. Match the rest of the configuration.\n35 Compare • Record the change in success and cost. Label this comparison exploratory.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-131",
+      "title": "Explain observed failures",
+      "type": "Experiment",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Code • Review disagreements for stale state, delegation errors and budget exhaustion.\n40 Evidence • Select contrasting traces and discuss plausible alternative explanations.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-132",
+      "title": "Prepare the evidence package",
+      "type": "Experiment",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Figures • Produce the paired comparison, cost trade-off and ablation figures.\n30 Verify • Recompute metrics from saved traces and cross-check denominators.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Controlled evaluation",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-133",
+      "title": "Write the motivation",
+      "type": "Writing",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Draft • State the question, hypothesis and contribution. Include prior work with verified citations.\n30 Boundaries • Explain the limits of synthetic, text-only evidence.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Shared report and reproduction",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-134",
+      "title": "Write the methods",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Draft • Describe the simulator, conditions, sample construction, budgets, repeated runs and outcome definitions.\n30 Check • Cross-reference the frozen configs and evaluation scripts.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Shared report and reproduction",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-135",
+      "title": "Write the results",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Draft • Present paired estimates, uncertainty, costs and the ablation.\n35 Explain • Relate the failure taxonomy and selected examples to the headline result.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Shared report and reproduction",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-136",
+      "title": "Complete the eight-page ICLR report",
+      "type": "Writing",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "45 Discuss • Address limitations, alternative explanations, safety and ethics. Explain the effects of cost and risky actions.\n40 Check • Fit eight pages excluding references. Include authorship even if solo, AI disclosure after authorship, references and the repository link.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Shared report and reproduction",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-137",
+      "title": "Reproduce the key claim",
+      "type": "Review",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "50 Rerun • Rebuild the main table from archived logs and execute one small paired example in a clean environment.\n35 Package • Document dependencies, seeds, commands and outputs. Remove credentials.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Shared report and reproduction",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-138",
+      "title": "Build the poster",
+      "type": "Presentation",
+      "minutes": 85,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "55 Design • Show the question, two conditions, main figure and a specific failure example.\n30 Refine • Add limitations and check legibility at presentation size.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Poster and live demo",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-139",
+      "title": "Present and defend",
+      "type": "Presentation",
+      "minutes": 75,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "35 Rehearse • Explain the finding, controls and uncertainty. Prepare answers to questions about fairness and cost.\n40 Present • Give the poster talk to a colleague or record a solo run and log challenges.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Poster and live demo",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-140",
+      "title": "Demonstrate the working system",
+      "type": "Presentation",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "35 Prepare • Show a preference correction, an authorized action and a cancellation. Link each to a measured result.\n45 Present • Give the Stanford-style live demo or record a self-study rehearsal. Check the final GitHub link and save the demo.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Poster and live demo",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-141",
+      "title": "Review final demonstrations",
+      "type": "Review",
+      "minutes": 90,
+      "prerequisites": [],
+      "label": "Coursework",
+      "description": "Review two available demos or your midpoint and final recordings. Note strengths and failures, then check all outstanding coursework.",
+      "resources": [
+        "Coursework"
+      ],
+      "milestone": "joint-capstone",
+      "exclusive": true
+    },
+    {
+      "id": "course-142",
+      "title": "Finalize one reproducible project package",
+      "type": "Review",
+      "minutes": 80,
+      "prerequisites": [],
+      "label": "Joint capstone",
+      "description": "40 Revise • Incorporate presentation feedback, confirm the final numbers and verify the eight-page paper against the Stanford rubric.\n40 Archive • Save the proposal, working demo, midpoint report, check-in, final paper, poster, talk and repository link. Log any requirements still dependent on enrollment.",
+      "resources": [
+        "Stanford project",
+        "ICLR template",
+        "CMU grading slides",
+        "CMU project"
+      ],
+      "phase": "Final handoff",
+      "milestone": "joint-capstone",
+      "exclusive": true
+    }
+  ]
+}

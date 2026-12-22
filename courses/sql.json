@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "id": "sql-performance",
+  "title": "SQL performance",
+  "calendar": {
+    "minutes": 90,
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "provider": "Independent lab",
+  "resources": {
+    "Using EXPLAIN": "https://www.postgresql.org/docs/current/using-explain.html"
+  },
+  "milestones": [
+    {
+      "id": "lab",
+      "kind": "Assignment",
+      "title": "Tune a query",
+      "prerequisites": [
+        "explain"
+      ]
+    },
+    {
+      "id": "report",
+      "kind": "Project",
+      "title": "Share your results",
+      "prerequisites": [
+        "index"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "explain",
+      "title": "Read a query plan",
+      "type": "Reading",
+      "minutes": 30,
+      "prerequisites": [],
+      "resources": [
+        "Using EXPLAIN"
+      ]
+    },
+    {
+      "id": "index",
+      "title": "Compare scans with and without an index",
+      "type": "Coding",
+      "minutes": 120,
+      "prerequisites": [],
+      "milestone": "lab",
+      "description": "Use a local test database. Save the plans and compare timings."
+    },
+    {
+      "id": "write",
+      "title": "Explain the trade-offs",
+      "type": "Writing",
+      "minutes": 45,
+      "prerequisites": [],
+      "milestone": "report"
+    }
+  ]
+}
