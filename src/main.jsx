@@ -199,6 +199,7 @@ function Link({ name, href }) {
     </a>
   );
 }
+import Requirements from "./Requirements";
 import { Shelf, Courses } from "./CourseViews";
 import { summarize, withCourses } from "./courses";
 const pages = [
@@ -296,6 +297,8 @@ function App({ cloud }) {
   function change(fn, close = true, track = true) {
     try {
       const d = structuredClone(db);
+      if (!d.plans[d.active].config.courses)
+        d.plans[d.active].config = structuredClone(c);
       fn(d.plans[d.active], d);
       if (track) remember(db);
       else remember(null);
@@ -581,6 +584,7 @@ function App({ cloud }) {
               p,
               plan,
               courses: courseList,
+              change,
               row,
               card,
               links,
@@ -599,13 +603,20 @@ function App({ cloud }) {
                 <div className="heroBody">
                   <div className="eyebrow">
                     <i />
-                    {!next
+                    {plan.outcome.plan.done
                       ? "PLAN COMPLETE"
-                      : dates[next.sid] === t
-                        ? "TODAY’S SESSION"
-                        : "NEXT SESSION · " + fmt(dates[next.sid], true)}
+                      : !next
+                        ? "REQUIREMENTS PENDING"
+                        : dates[next.sid] === t
+                          ? "TODAY’S SESSION"
+                          : "NEXT SESSION · " + fmt(dates[next.sid], true)}
                   </div>
-                  <h2>{next?.title || "All sessions complete"}</h2>
+                  <h2>
+                    {next?.title ||
+                      (plan.outcome.plan.done
+                        ? "All requirements complete"
+                        : "Review remaining requirements")}
+                  </h2>
                   {next && (
                     <>
                       <div className="meta">
@@ -647,16 +658,29 @@ function App({ cloud }) {
                 </div>
               </div>
               <DocLinks key={db.active} p={p} change={change} index />
+              <Requirements
+                report={plan.outcome.plan}
+                change={change}
+                select={showCourse}
+                open={open}
+                edit={() => add("Update plan")}
+              />
               <section className="stats">
                 <div>
-                  <small>Progress</small>
+                  <small>Task progress</small>
                   <strong>
-                    {Math.round((completed / all.length) * 100)}%{" "}
+                    {Math.round(
+                      (plan.outcome.completedTasks / c.tasks.length) * 100,
+                    )}
+                    %{" "}
                     <small>
-                      · {completed}/{all.length}
+                      · {plan.outcome.completedTasks}/{c.tasks.length}
                     </small>
                   </strong>
-                  <progress value={completed} max={all.length} />
+                  <progress
+                    value={plan.outcome.completedTasks}
+                    max={c.tasks.length}
+                  />
                 </div>
                 <div>
                   <small>Study schedule</small>
@@ -664,7 +688,7 @@ function App({ cloud }) {
                   <small>{cal.minutes} min per day</small>
                 </div>
                 <div>
-                  <small>{next ? "Projected finish" : "Finished"}</small>
+                  <small>{next ? "Scheduled through" : "Last session"}</small>
                   <strong>{fmt(finish, true)}</strong>
                   <small>{stats.length} milestones</small>
                 </div>

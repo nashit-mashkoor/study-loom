@@ -1,3 +1,5 @@
+import Requirements from "./Requirements";
+import DocLinks from "./DocLinks";
 import React, { useState } from "react";
 import {
   Plus,
@@ -44,7 +46,9 @@ export function Shelf({ courses, add, select }) {
           <span className="fill">
             <strong>{x.title}</strong>
             <small>
-              {x.completed} of {x.tasks.length} sessions
+              {x.completed} of {x.tasks.length} sessions{" "}
+              {x.partial ? "· selection" : ""}{" "}
+              {x.result?.done ? "· complete" : ""}
             </small>
             <progress value={x.completed} max={x.tasks.length} />
           </span>
@@ -58,6 +62,7 @@ export function Courses({
   p,
   plan,
   courses,
+  change,
   row,
   card,
   links,
@@ -104,6 +109,15 @@ export function Courses({
             </button>
           )}
         </section>
+        <DocLinks key={item.id} p={p} course={item.id} change={change} />
+        {item.result && (
+          <Requirements
+            report={item.result}
+            change={change}
+            open={open}
+            edit={() => add("Update plan")}
+          />
+        )}
         <div className="switches">
           {["Sessions", "Milestones", "Links"].map((k) => (
             <button
@@ -165,6 +179,14 @@ export function Courses({
             </div>
             <p className="eyebrow">{x.provider || "Course"}</p>
             <h2>{x.title}</h2>
+            {x.result && (
+              <small>
+                {x.partial ? "Selection" : "Course"} ·{" "}
+                {x.result.done
+                  ? "Complete"
+                  : x.result.count + " / " + x.result.total + " requirements"}
+              </small>
+            )}
             <div className="links">
               {[
                 ...new Set([
@@ -214,12 +236,30 @@ export function Summary({ candidate, plan, baseline }) {
       </p>
       {list.map((x) => (
         <div className="between previewRow" key={x.id}>
-          <strong>{x.title}</strong>
+          <strong>
+            {x.title}
+            {x.partial ? " · selection" : ""}
+          </strong>
           <small>
             {x.tasks.length} sessions · {duration(x.minutes)}
           </small>
         </div>
       ))}
+      <p>
+        {plan.outcome.plan.children.length} required courses or selections ·{" "}
+        {plan.outcome.plan.work.length} direct task requirements ·{" "}
+        {plan.outcome.plan.checks.length} plan checks
+      </p>
+      <details>
+        <summary>Study order · {candidate.config.tasks.length} tasks</summary>
+        <ol>
+          {plan.all
+            .filter((a) => a.id === a.sid)
+            .map((a) => (
+              <li key={a.id}>{a.title}</li>
+            ))}
+        </ol>
+      </details>
       {plan.stats.map((g) => (
         <p key={g.id}>
           <b>{g.kind}</b> · {g.title}
@@ -238,6 +278,7 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
     [minutes, budget] = useState(calendar(p.config).minutes),
     [days, week] = useState(calendar(p.config).days),
     [position, place] = useState("end"),
+    [grouped, group] = useState(false),
     [shared, include] = useState({});
   const c = p.config;
   const sources = plans.map((x) => withCourses(x.config));
@@ -271,6 +312,11 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
           sources[i],
           choices.filter((x) => x.i === i).map((x) => x.id),
           shared[i],
+          Object.fromEntries(
+            choices
+              .filter((x) => x.i === i && x.picks)
+              .map((x) => [x.id, x.picks]),
+          ),
         ),
       );
       const meta = adding
@@ -281,6 +327,14 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
             calendar: { minutes: +minutes, days },
           };
       const part = combine(parts, meta);
+      if (grouped) {
+        const priority = new Map(choices.map((x, j) => [x.id, j]));
+        part.tasks = [...part.tasks].sort(
+          (a, b) =>
+            (priority.get(a.course) ?? choices.length) -
+            (priority.get(b.course) ?? choices.length),
+        );
+      }
       check(adding || valid(date), "Choose a start date.");
       candidate = adding
         ? { ...p, config: attach(c, part, position) }
@@ -347,9 +401,9 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
           </>
         )}
         <p>
-          Pick courses in the order you want to study them. Courses from the
-          same plan keep their original sequence. Required lessons from other
-          courses appear as shared preparation.
+          Select a course, then choose individual tasks if needed. Tasks from
+          the same source keep their sequence. Prerequisites are included
+          automatically. Use the preview to verify the final study order.
         </p>
         {available.map(({ s, i, options }) => (
           <div key={i} className="sourceGroup">
@@ -359,27 +413,99 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
                 (v) => v.id === o.id && v.i === i,
               );
               return (
-                <label className="choice" key={o.id}>
-                  <input
-                    type="checkbox"
-                    checked={index !== -1}
-                    onChange={(e) =>
-                      set(
-                        e.target.checked
-                          ? [...choices, { id: o.id, i }]
-                          : choices.filter((_, j) => j !== index),
-                      )
-                    }
-                  />
-                  <span className="fill">
-                    <strong>{o.title}</strong>
-                    <small>
-                      {s.tasks.filter((a) => a.course === o.id).length} tasks ·{" "}
-                      {o.provider || "Self-paced"}
-                    </small>
-                  </span>
-                  {index !== -1 && <Check />}
-                </label>
+                <div key={o.id}>
+                  <label className="choice">
+                    <input
+                      type="checkbox"
+                      checked={index !== -1}
+                      onChange={(e) =>
+                        set(
+                          e.target.checked
+                            ? [...choices, { id: o.id, i }]
+                            : choices.filter((_, j) => j !== index),
+                        )
+                      }
+                    />
+                    <span className="fill">
+                      <strong>{o.title}</strong>
+                      <small>
+                        {s.tasks.filter((a) => a.course === o.id).length} tasks
+                        · {o.provider || "Self-paced"}
+                      </small>
+                    </span>
+                    {index !== -1 && <Check />}
+                  </label>
+                  {index !== -1 && (
+                    <details className="taskPick">
+                      <summary>
+                        {choices[index].picks
+                          ? choices[index].picks.length + " tasks selected"
+                          : "Choose individual tasks"}
+                      </summary>
+                      <div className="buttons">
+                        {[
+                          ["Full course", undefined],
+                          ["Clear selection", []],
+                        ].map(([label, picks]) => (
+                          <button
+                            key={label}
+                            className="text"
+                            onClick={() =>
+                              set(
+                                choices.map((x, j) =>
+                                  j === index ? { ...x, picks } : x,
+                                ),
+                              )
+                            }
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      {s.tasks
+                        .filter((a) => a.course === o.id)
+                        .map((a) => (
+                          <label key={a.id}>
+                            <input
+                              type="checkbox"
+                              checked={
+                                !choices[index].picks ||
+                                choices[index].picks.includes(a.id)
+                              }
+                              onChange={(e) => {
+                                const all = s.tasks
+                                  .filter((t) => t.course === o.id)
+                                  .map((t) => t.id);
+                                const prev = choices[index].picks || all;
+                                const picks = e.target.checked
+                                  ? [...prev, a.id]
+                                  : prev.filter((id) => id !== a.id);
+                                set(
+                                  choices.map((x, j) =>
+                                    j === index
+                                      ? {
+                                          ...x,
+                                          picks:
+                                            picks.length === all.length
+                                              ? undefined
+                                              : picks,
+                                        }
+                                      : x,
+                                  ),
+                                );
+                              }}
+                            />
+                            <span>
+                              {a.title}
+                              <small>
+                                {a.type} · {a.minutes} min
+                              </small>
+                            </span>
+                          </label>
+                        ))}
+                    </details>
+                  )}
+                </div>
               );
             })}
             {s.tasks.some((a) => !a.course) &&
@@ -418,6 +544,29 @@ export function Builder({ p, t, plans, apply, adding, importJSON }) {
                   </option>
                 ))}
               </select>
+            </label>
+          )}
+          {choices.length > 1 && (
+            <label>
+              Study order
+              <select
+                value={grouped ? "grouped" : "source"}
+                onChange={(e) => group(e.target.value === "grouped")}
+              >
+                <option value="source">Keep source sequence</option>
+                <option value="grouped">
+                  Group by course in selection order
+                </option>
+              </select>
+              <small>
+                {choices
+                  .map(
+                    (x) =>
+                      sources[x.i].courses.find((o) => o.id === x.id).title,
+                  )
+                  .join(" → ")}
+                . Prerequisites always take priority.
+              </small>
             </label>
           )}
           {error ? (

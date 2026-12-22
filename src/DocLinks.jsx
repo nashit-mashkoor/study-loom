@@ -10,13 +10,36 @@ function External({ href, children }) {
     </a>
   );
 }
-export default function DocLinks({ p, task, change, index = false }) {
-  const id = task?.id,
+export default function DocLinks({ p, task, course, change, index = false }) {
+  const id = task?.id || (course ? "@course:" + course : null),
     own = p.docs?.[id || "@plan"],
     link = notesFor(p, id);
   const [draft, set] = useState(null),
     [error, warn] = useState("");
-  const scope = id ? "task" : "plan";
+  const scope = course ? "course" : id ? "task" : "plan";
+  const inherited = task?.course && p.docs?.["@course:" + task.course];
+  const [copied, copy] = useState(false);
+  const outline = index
+    ? [
+        p.config.title,
+        ...[
+          ...p.config.courses,
+          { id: "", title: "Shared coursework" },
+        ].flatMap((o) => {
+          const rows = p.config.tasks.filter((t) => (t.course || "") === o.id);
+          return rows.length
+            ? [
+                "",
+                o.title,
+                ...rows.map((t) => t.type + " — " + t.title),
+                ...(o.requirements?.checks || []).map((v) => "☐ " + v.title),
+              ]
+            : [];
+        }),
+        ...(p.config.requirements?.checks || []).map((v) => "☐ " + v.title),
+      ].join("\n")
+    : "";
+
   const linked = index ? p.config.tasks.filter((a) => p.docs?.[a.id]) : [];
   function edit(v) {
     set(v);
@@ -41,12 +64,16 @@ export default function DocLinks({ p, task, change, index = false }) {
           <strong>{id ? "Google Docs" : "Plan notes"}</strong>
           {link ? (
             <External href={link}>
-              {id && own ? "Open task doc" : "Open plan doc"}
+              {own && id
+                ? "Open " + scope + " doc"
+                : inherited
+                  ? "Open course doc"
+                  : "Open plan doc"}
             </External>
           ) : (
             <small>
               {id
-                ? "Use a separate document for this task."
+                ? "Link your main document in Overview, or add a section here."
                 : "Link one Google Doc for the whole plan."}
             </small>
           )}
@@ -58,10 +85,45 @@ export default function DocLinks({ p, task, change, index = false }) {
             onClick={() => edit(own || "")}
           >
             {own ? <Link2 /> : <Plus />}
-            {own ? "Edit link" : id ? "Link task doc" : "Link plan doc"}
+            {own
+              ? "Edit link"
+              : id
+                ? "Link " + scope + " doc"
+                : "Link plan doc"}
           </button>
         )}
       </div>
+      {index && (
+        <details>
+          <summary>Notes outline · {p.config.tasks.length} tasks</summary>
+          <p>
+            Paste this outline into one Google Doc. You can link directly to a
+            heading from any course or task.
+          </p>
+          <textarea
+            readOnly
+            rows={6}
+            value={outline}
+            aria-label="Plan notes outline"
+            onFocus={(e) => e.target.select()}
+          />
+          <button
+            className="text"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(outline);
+                copy(true);
+              } catch {
+                document
+                  .querySelector('[aria-label="Plan notes outline"]')
+                  .select();
+              }
+            }}
+          >
+            {copied ? "Copied" : "Copy outline"}
+          </button>
+        </details>
+      )}
       {draft !== null && (
         <form
           onSubmit={(e) => {
@@ -83,8 +145,8 @@ export default function DocLinks({ p, task, change, index = false }) {
           </label>
           <small>
             {id
-              ? "This link overrides the plan doc for every session of this task."
-              : "Tasks use this document unless you link a task doc."}{" "}
+              ? "This link applies to all sessions here unless a more specific link is saved."
+              : "All courses and tasks use this document by default."}{" "}
             You can link directly to a heading or bookmark.
           </small>
           <small>
@@ -111,7 +173,11 @@ export default function DocLinks({ p, task, change, index = false }) {
             </button>
             {own && (
               <button type="button" className="text" onClick={() => save("")}>
-                {id && p.docs?.["@plan"] ? "Use plan doc" : "Unlink"}
+                {inherited
+                  ? "Use course doc"
+                  : id && p.docs?.["@plan"]
+                    ? "Use plan doc"
+                    : "Unlink"}
               </button>
             )}
           </div>

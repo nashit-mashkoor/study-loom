@@ -1473,3 +1473,57 @@ nav {
     display: none;
   }
 }
+.goals {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.goals h3 {
+  margin: 0;
+}
+.goals .text {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.goals .goalLine {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  height: auto;
+}
+.goalLine small {
+  flex: none;
+}
+.goals label,
+.importer .taskPick label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.goals input,
+.importer .taskPick input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #12685b;
+}
+.importer .taskPick {
+  max-height: 340px;
+  overflow: auto;
+  margin: 8px 0 16px;
+  padding: 8px;
+}
+.taskPick small {
+  display: block;
+}
+.docBox textarea {
+  width: 100%;
+  resize: vertical;
+}

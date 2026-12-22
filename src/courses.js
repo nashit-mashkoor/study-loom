@@ -50,6 +50,7 @@ export function summarize(p, plan) {
     const completed = tasks.filter((a) => done(p, a.sid)).length;
     return {
       ...o,
+      result: plan.outcome.courses.find((v) => v.id === o.id),
       tasks,
       groups,
       completed,
@@ -61,10 +62,10 @@ export function summarize(p, plan) {
   });
 }
 // Pull in external prerequisite sessions as shared preparation. Never copy a learner's progress.
-export function selectCourses(source, selected, shared = false) {
+export function selectCourses(source, selected, shared = false, picks = {}) {
   const c = withCourses(source),
     model = compile(c);
-  const courses = c.courses.filter((x) => selected.includes(x.id));
+  let courses = c.courses.filter((x) => selected.includes(x.id));
   check(courses.length, "Select at least one course.");
   const keep = new Set(),
     byId = new Map(c.tasks.map((a) => [a.id, a]));
@@ -74,12 +75,31 @@ export function selectCourses(source, selected, shared = false) {
     const g = model.groups.get(a.milestone);
     if (g) {
       for (const r of g.prerequisites) include(byId.get(r));
-      for (const x of g.items) include(byId.get(x.id));
+      if (!a.course || !Object.hasOwn(picks, a.course))
+        for (const x of g.items) include(byId.get(x.id));
     }
     for (const r of a.prerequisites) include(byId.get(r));
   }
   for (const a of c.tasks)
-    if (selected.includes(a.course) || (!a.course && shared)) include(a);
+    if (
+      (selected.includes(a.course) &&
+        (!Object.hasOwn(picks, a.course) || picks[a.course].includes(a.id))) ||
+      (!a.course && shared)
+    )
+      include(a);
+  for (const o of courses)
+    if (!Object.hasOwn(picks, o.id))
+      for (const r of o.requirements?.tasks || []) include(byId.get(r));
+  courses = courses.map((o) => {
+    if (!Object.hasOwn(picks, o.id)) return o;
+    check(
+      picks[o.id].length &&
+        picks[o.id].every((id) => byId.get(id)?.course === o.id),
+      "Select tasks for " + o.title,
+    );
+    const { requirements, ...part } = o;
+    return { ...part, partial: true };
+  });
   const own = (x) => {
     if (!x.course || selected.includes(x.course)) return x;
     const { course, ...other } = x;
@@ -202,7 +222,20 @@ export function attach(source, input, position = "end") {
   tasks.splice(before, 0, ...additions);
   const config = {
     ...base,
-    courses: [...base.courses, ...part.courses],
+    courses: [
+      ...base.courses,
+      ...part.courses.map((o) =>
+        o.requirements?.tasks
+          ? {
+              ...o,
+              requirements: {
+                ...o.requirements,
+                tasks: o.requirements.tasks.map((id) => map.get(id)),
+              },
+            }
+          : o,
+      ),
+    ],
     resources,
     tasks,
     milestones: [...groups, ...(part.milestones || []).map(remap)],

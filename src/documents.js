@@ -23,6 +23,7 @@ export function validateDocs(p) {
   if (!p.docs || typeof p.docs !== "object" || Array.isArray(p.docs))
     throw Error("Invalid document links.");
   const tasks = new Set(p.config.tasks.map((a) => a.id));
+  for (const o of p.config.courses || []) tasks.add("@course:" + o.id);
   for (const [id, value] of Object.entries(p.docs)) {
     if (id !== "@plan" && !tasks.has(id))
       throw Error(
@@ -35,7 +36,13 @@ export function validateDocs(p) {
 }
 export function notesFor(p, id) {
   const key = id || "@plan";
-  return p.docs?.[key] || p.docs?.["@plan"] || "";
+  const owner = id && p.config.tasks.find((t) => t.id === id)?.course;
+  return (
+    p.docs?.[key] ||
+    (owner && p.docs?.["@course:" + owner]) ||
+    p.docs?.["@plan"] ||
+    ""
+  );
 }
 export function saveDoc(p, id, value) {
   const key = id || "@plan";

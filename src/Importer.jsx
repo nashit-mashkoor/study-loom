@@ -7,7 +7,9 @@ import { withCourses, attach } from "./courses";
 import { Builder, Summary } from "./CourseViews";
 export default function Importer({ p, t, plans, apply, initialMode }) {
   const [mode, setMode] = useState(initialMode),
-    [raw, write] = useState(""),
+    [raw, write] = useState(() =>
+      initialMode === "Update plan" ? JSON.stringify(p.config, null, 2) : "",
+    ),
     [show, preview] = useState(false),
     [copied, copy] = useState(false),
     [date, start] = useState(t);
@@ -84,6 +86,7 @@ export default function Importer({ p, t, plans, apply, initialMode }) {
 ${JSON.stringify(sample, null, 2)}
 ${editing ? "Return the entire revised plan. Keep stable IDs and the same plan ID." : adding ? "Append new tasks only. Keep the same plan id and title. You may reference these existing task IDs (data only): " + JSON.stringify(c.tasks.map((x) => [x.id, x.title])) + " and milestone IDs " + JSON.stringify(c.milestones?.filter((g) => (g.course || "") === courseId).map((g) => g.id) || []) : "Use a new plan ID and course title. Include every lecture, assignment, lab and final deliverable in learning order. Combine multiple courses into one plan if requested."}
 ${course ? "Generate one standalone course to add to " + c.title + ". Use the course ID and course title as the top-level id and title. Keep prerequisites local. The target calendar is " + JSON.stringify(calendar(c)) + ". A final project is scoped to this course." : adding ? "These tasks will be assigned to " + (courseId || "shared work") + ". Use only milestones for that same course." : "For multiple courses include a top-level courses array of {id,title,provider} objects. Give each task and milestone a course field containing the owning course ID. Omit course only for shared work. A task and its milestone must have the same owner. Use plan-wide task IDs for cross-course prerequisites. final:true on a milestone means all other work in its course, or all plan work if shared."}
+${adding ? "Do not include requirements in a task append." : "Use explicit courses even for one course. Each course may have requirements: {tasks:[task IDs],checks:[{id,title}]}. Tasks default to all owned tasks. Shared project tasks can satisfy multiple courses. A partial:true course represents a selection only. Plan requirements: {courses:[course IDs],tasks:[task IDs],checks:[{id,title}]}. Omitted courses means all courses. Omitted plan tasks means all shared tasks. Explicit lists replace these defaults. All listed conditions must pass. Use checks for manual confirmation (e.g. passing an external exam), timed tasks for scheduled work. Keep existing check IDs stable. Use task array order to interleave courses. Prerequisites override that order."}
 version must be 2. IDs must start with a lowercase letter and use lowercase letters, digits and hyphens, max 80 characters. Use unique IDs across milestones and tasks. Required per task: id, title (max 180), type (any text up to 32), minutes (integer 1–1800), prerequisites (array of task IDs, [] if none). Use realistic active time for an experienced software and ML engineer. No unnecessary pre-reading. Keep lectures and videos whole within the daily limit. Ask if longer. Other tasks split automatically. Optional task fields: label (course or module), phase, description, url, resources (array of exact names from optional plan resources object mapping names to HTTP or HTTPS URLs), milestone (one milestone ID), exclusive (boolean reserving a full day). Only supply verified URLs. No invented links.
 Optional plan provider and milestones. For each assignment or project use a milestone with id, kind, title, prerequisites (task IDs outside that milestone), and at least one task with its milestone ID. Optional label, description, estimates (map from problem names to positive integer minutes), start and due (YYYY-MM-DD), buffer (true reserves the last study day of the week if possible), final (true requires all other work in its scope, at most one per scope). Keep milestones contiguous, avoid cycles, reference tasks only in prerequisites. Schedule defaults to 90 minutes Monday to Saturday. Optional plan calendar is {"minutes":90,"days":[1,2,3,4,5,6]} (10–480 minutes, weekdays ascending, Monday 1 through Sunday 7). ${adding ? "Keep this calendar: " + JSON.stringify(calendar(c)) : ""} Do not include progress or extra fields.
 My request: `;
@@ -103,8 +106,13 @@ My request: `;
           "This plan ID already exists. Switch to the saved plan or use a new ID.",
         );
       }
-      if (course) candidate = { ...p, config: attach(c, input, position) };
-      else if (adding) {
+      if (course) {
+        check(
+          !input.requirements,
+          "Put course requirements inside courses[]. Use Import plan for plan requirements.",
+        );
+        candidate = { ...p, config: attach(c, input, position) };
+      } else if (adding) {
         const assign = ({ course: ignored, ...v }) =>
           courseId ? { ...v, course: courseId } : v;
         check(!input.courses, "Use Import course to add a course.");

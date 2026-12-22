@@ -1,3 +1,4 @@
+import { completion, validateRequirements } from "./completion.js";
 export const iso = (d) =>
     [
       d.getFullYear(),
@@ -73,7 +74,7 @@ export const allowed = (p, d) => calendar(p.config).days.includes(day(d) || 7);
 export function compile(c) {
   fields(
     c,
-    "version id title provider resources tasks milestones calendar courses",
+    "version id title provider resources tasks milestones calendar courses requirements",
   );
   const { minutes: cap, days } = calendar(c);
   fields(calendar(c), "minutes days");
@@ -101,7 +102,7 @@ export function compile(c) {
       "Include at least one course.",
     );
     for (const item of c.courses) {
-      fields(item, "id title provider");
+      fields(item, "id title provider requirements partial");
       id(item.id);
       text(item.title);
       if (item.provider !== undefined) text(item.provider);
@@ -200,6 +201,7 @@ export function compile(c) {
     const n = Math.ceil(a.minutes / cap);
     refs.set(a.id, n === 1 ? a.id : a.id + "#" + n);
   }
+  validateRequirements(c, check, id, text, list, fields);
   for (const owner of owners)
     check(
       c.tasks.some((a) => a.course === owner),
@@ -430,6 +432,7 @@ export function schedule(p, t = today()) {
     .sort((a, b) => dates[a.sid].localeCompare(dates[b.sid]));
   return {
     ...model,
+    outcome: completion(p, { ...model, all }),
     sorted,
     dates,
     stats,

@@ -1,3 +1,4 @@
+import { validateChecks } from "./completion.js";
 import { validateDocs } from "./documents.js";
 import {
   fresh,
@@ -12,6 +13,10 @@ import agents from "../courses/ai-agents.json" with { type: "json" };
 export const starter = agents;
 export const KEY = "studyloom-v1";
 export function append(c, delta) {
+  check(
+    !("requirements" in delta) && !("courses" in delta),
+    "Use Update plan to edit requirements or courses.",
+  );
   if (delta.version === 1)
     delta = { ...delta, version: 2, id: c.id, title: c.title };
   check(
@@ -105,6 +110,7 @@ export function restore(obj) {
   for (const p of obj.plans) {
     compile(p.config);
     validateDocs(p);
+    validateChecks(p);
     check(
       valid(p.start) && Array.isArray(p.off) && p.off.every(valid),
       "Invalid schedule.",
@@ -187,5 +193,6 @@ export function revise(p, c) {
         "Keep the milestone with saved settings: " + id,
       );
   validateDocs({ ...p, config: c });
+  validateChecks({ ...p, config: c });
   return { ...p, config: c };
 }

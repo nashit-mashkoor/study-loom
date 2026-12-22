@@ -75,3 +75,31 @@ See courses/sql.json for a compact example and courses/ai-agents.json for a full
 ## Code
 
 src/courses.js and src/CourseViews.jsx implement selection, composition and per-course views. src/engine.js handles validation, dependencies and scheduling. src/store.js provides config updates and legacy migration. src/Importer.jsx builds prompts and previews. src/main.jsx contains the dashboard, saved plan switcher and dialogs. engine.test.js contains regression tests.
+
+## Tasks, courses and plan completion
+
+A task is the unit of learning. A session is one scheduled piece of a task. A task counts once all its sessions and their prerequisite chains are done. Buffers never count toward requirements. The task array sets scheduling priority, with prerequisites and milestone grouping taking precedence. Use Build plan to choose whole courses or individual tasks. A selection includes prerequisite work and is labeled partial. It does not award completion of the original course or copy its manual checks. Courses are snapshots, so progress stays independent across plans.
+
+With explicit courses, use Add → Update plan to edit requirements. A course defaults to all its own tasks. A plan defaults to every included course or selection and all shared tasks. Explicit lists replace the matching defaults. Each listed condition must be met. Checks are confirmations, such as an external exam result. Represent time-consuming activities as tasks. Optional work stays on the calendar and can continue after requirements are met.
+
+For example, both courses here require the same final task. It is scheduled once. The plan also requires a separate confirmation.
+
+```json
+{
+  "version": 2, "id": "combined", "title": "Combined training",
+  "courses": [
+    {"id":"a","title":"Theory","requirements":{"tasks":["watch","demo"]}},
+    {"id":"b","title":"Practice","requirements":{"tasks":["read","demo"],"checks":[{"id":"exam","title":"Exam passed"}]}}
+  ],
+  "tasks": [
+    {"id":"watch","course":"a","title":"Introduction","type":"Video","minutes":45,"prerequisites":[]},
+    {"id":"read","course":"b","title":"Lab guide","type":"Reading","minutes":25,"prerequisites":[]},
+    {"id":"demo","title":"Demonstration","type":"Project","minutes":150,"prerequisites":["watch","read"]}
+  ],
+  "requirements":{"courses":["a","b"],"tasks":[],"checks":[{"id":"submit","title":"Portfolio submitted"}]}
+}
+```
+
+To count individual tasks alone, set the plan's required courses to an empty array and supply task IDs in requirements.tasks. Course selection carries course requirements. A new plan gets its own plan requirements. Keep check IDs stable in revisions.
+
+Link a Google Doc once under Overview → Plan notes. Copy the notes outline into the document. Paste optional course or task heading links in their respective views. Task links take priority over course links, then the plan link. Removing a more specific link restores inheritance. Document links and check states are personal progress and stay out of exported course templates.
