@@ -90,7 +90,15 @@ export function Dashboard({ db, view, change, visit, t, add }) {
               >
                 <span className="fill">
                   <small>
-                    {db.plans[i].config.title} · {a.type}
+                    {db.plans[i].config.title} ·{" "}
+                    {db.plans[i].config.courses.find(
+                      (o) =>
+                        o.id === a.course &&
+                        o.title !== db.plans[i].config.title,
+                    )?.title &&
+                      db.plans[i].config.courses.find((o) => o.id === a.course)
+                        .title + " · "}
+                    {db.plans[i].types[a.sid] || a.type}
                   </small>
                   <strong>{a.title}</strong>
                 </span>
@@ -110,9 +118,7 @@ export function Dashboard({ db, view, change, visit, t, add }) {
         <section className="pad">
           <div className="between">
             <h3>My plans</h3>
-            <button className="text" onClick={() => add("Build plan")}>
-              + New plan
-            </button>
+            <small>{active.length} active</small>
           </div>
           {db.plans.map((p, i) => {
             const m = view.models[i],
@@ -125,6 +131,11 @@ export function Dashboard({ db, view, change, visit, t, add }) {
                   </button>
                   <Toggle {...{ p, i, change }} />
                 </div>
+                <progress
+                  aria-label={p.config.title + " progress"}
+                  max={p.config.tasks.length}
+                  value={m.outcome.completedTasks}
+                />
                 <small>
                   {r.done
                     ? "Complete"
@@ -134,10 +145,18 @@ export function Dashboard({ db, view, change, visit, t, add }) {
                       " tasks"}{" "}
                   ·{" "}
                   {p.enabled
-                    ? capacity(p, t) + " min today"
+                    ? (p.off.includes(t) ? 0 : capacity(p, t)) + " min today"
                     : "Schedule on hold"}
                 </small>
+                {p.enabled && m.next && (
+                  <small>
+                    Next · {fmt(m.dates[m.next.sid])} · {m.next.title}
+                  </small>
+                )}
                 <div className="between">
+                  <button className="text" onClick={() => visit(i, "Overview")}>
+                    Open plan <ChevronRight />
+                  </button>
                   <button
                     className="text"
                     onClick={() => visit(i, "Plan settings")}
@@ -148,10 +167,12 @@ export function Dashboard({ db, view, change, visit, t, add }) {
                     <Link url={p.docs["@plan"]}>Notes</Link>
                   )}
                 </div>
+                {p.enabled && <OutputLinks p={p} />}
               </div>
             );
           })}
         </section>
+        <Attention {...{ db, view, visit, t }} />
         <section className="pad">
           <h3>Combined workload</h3>
           <form
@@ -429,7 +450,7 @@ export function Settings({ p, db, view, change, add, open, showCourse }) {
       <div>
         <section className="pad">
           <div className="between">
-            <h2>{c.title}</h2>
+            <h2>Plan settings</h2>
             <Toggle p={p} i={db.active} change={change} />
           </div>
           <button className="text" onClick={() => add("Update plan")}>
@@ -539,5 +560,143 @@ export function Settings({ p, db, view, change, add, open, showCourse }) {
         />
       </div>
     </div>
+  );
+}
+
+function OutputLinks({ p }) {
+  const items = [];
+  for (const [key, e] of Object.entries(p.evidence || {})) {
+    if (!e.link) continue;
+    const name =
+      key === "@plan"
+        ? p.config.title
+        : key.startsWith("@course:")
+          ? p.config.courses.find((x) => x.id === key.slice(8))?.title
+          : p.config.tasks.find((x) => x.id === key)?.title;
+    items.push({ title: "Proof · " + name, url: e.link });
+  }
+  return (
+    <>
+      {p.outputs?.map((o, i) => (
+        <div className="directOutput" key={i}>
+          <Link url={o.url}>{o.title}</Link>
+        </div>
+      ))}
+      {items.length ? (
+        <details className="quickOutputs">
+          <summary>Social proof · {items.length}</summary>
+          {items.map((o, i) => (
+            <Link key={i} url={o.url}>
+              {o.title}
+            </Link>
+          ))}
+        </details>
+      ) : null}
+    </>
+  );
+}
+export function PlanSummary({ p, db, change, go, t }) {
+  return (
+    <section className="pad homeCard">
+      <div className="between">
+        <h3>Plan settings</h3>
+        <Toggle p={p} i={db.active} change={change} />
+      </div>
+      <p>
+        {p.enabled
+          ? (p.off.includes(t) ? 0 : capacity(p, t)) + " min available today"
+          : "Paused on your dashboard"}{" "}
+        · From {fmt(p.start, true)}
+      </p>
+      <button className="outline" onClick={() => go("Plan settings")}>
+        <Settings2 />
+        Edit schedule & settings
+      </button>
+      <details className="quickBudget">
+        <summary>Adjust time budget</summary>
+        <Budget
+          key={p.config.id + JSON.stringify(p.config.calendar) + p.start}
+          p={p}
+          change={change}
+        />
+      </details>
+      <OutputLinks p={p} />
+    </section>
+  );
+}
+function Attention({ db, view, visit, t }) {
+  const deadlines = [],
+    checks = [];
+  db.plans.forEach((p, i) => {
+    if (!p.enabled) return;
+    const m = view.models[i];
+    for (const g of m.stats)
+      if (g.open.length)
+        deadlines.push({
+          i,
+          id: g.id,
+          title: g.title,
+          due: g.due,
+          late: g.late,
+        });
+    for (const a of p.config.tasks) {
+      const outstanding = pending(p, a.id);
+      if (outstanding.length && (p.s[a.id] || m.dates[a.id] <= t))
+        checks.push({ i, id: a.id, title: a.title, action: outstanding[0] });
+    }
+    for (const r of [m.outcome.plan, ...m.outcome.courses]) {
+      const missing = [
+        ...r.outstanding,
+        ...r.checks.filter((c) => !c.done).map((c) => c.title),
+      ];
+      if (missing.length)
+        checks.push({
+          i,
+          title: r.title,
+          action: missing[0],
+          course: r === m.outcome.plan ? null : r.id,
+        });
+    }
+  });
+  const entries = [
+    ...deadlines.sort((a, b) => a.due.localeCompare(b.due)),
+    ...checks,
+  ];
+  const [expanded, set] = useState(false);
+  if (!entries.length) return null;
+  return (
+    <section className="pad">
+      <h3>Deadlines & requirements</h3>
+      {entries.slice(0, expanded ? entries.length : 4).map((x, j) => (
+        <button
+          key={j}
+          className="agendaRow reminderRow"
+          onClick={() =>
+            visit(
+              x.i,
+              x.id ? "Dashboard" : x.course ? "Courses" : "Plan settings",
+              x.id,
+              x.course,
+            )
+          }
+        >
+          <span className="fill">
+            <small>{db.plans[x.i].config.title}</small>
+            <strong>{x.title}</strong>
+            <small className={x.late || x.due < t ? "warn" : ""}>
+              {x.due
+                ? (x.due < t ? "Overdue · " : "Due ") + fmt(x.due, true)
+                : x.action}
+            </small>
+          </span>
+          <ChevronRight />
+        </button>
+      ))}
+      {entries.length > 4 && (
+        <button className="text" onClick={() => set(!expanded)}>
+          {expanded ? "Show fewer" : "View all " + entries.length}
+        </button>
+      )}
+    </section>
   );
 }

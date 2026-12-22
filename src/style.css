@@ -1689,3 +1689,125 @@ nav {
     flex-wrap: wrap;
   }
 }
+.homeHeading {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.homeHeading h1,
+.planOrigin,
+.homeCard,
+.quickOutputs,
+.agendaRow .fill {
+  overflow-wrap: anywhere;
+}
+.homeCard .tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.homeCard .tick input {
+  width: 18px;
+  height: 18px;
+}
+.homeCard h3 {
+  margin: 0;
+}
+.homeCard .outline {
+  width: 100%;
+}
+.planStatus {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.planTabs {
+  height: auto;
+  display: flex;
+  gap: 22px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.planTabs button {
+  height: auto;
+  padding: 10px 0;
+}
+.planLine progress {
+  width: 100%;
+  margin-top: 12px;
+  height: 6px;
+}
+.quickOutputs {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.quickOutputs a {
+  display: block;
+  margin: 9px 0;
+}
+.reminderRow {
+  margin-top: 5px;
+  padding: 8px 0;
+}
+.planOrigin {
+  display: flex;
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .workspace:has(.daily) {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace:has(.daily) > div {
+    width: 100%;
+  }
+  .workspace:has(.daily) > div:first-child {
+    display: contents;
+  }
+  .daily {
+    order: -3;
+  }
+  .workspace:has(.daily) > div:last-child {
+    display: contents;
+  }
+  .workspace:has(.daily) > div:last-child > section:first-child {
+    order: -2;
+  }
+  .workspace:has(.daily) > div:last-child > section:last-child {
+    order: 1;
+  }
+  .workspace:has(.daily) section.pad {
+    margin: 0;
+  }
+  .planTabs {
+    gap: 15px;
+  }
+}
+.directOutput {
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.quickBudget {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.quickBudget section.pad {
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+.quickBudget .two,
+.quickBudget .override {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.quickBudget input {
+  min-width: 0;
+  max-width: 100%;
+}
+.quickBudget .buttons {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}

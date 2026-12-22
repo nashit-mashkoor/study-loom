@@ -76,6 +76,26 @@ synced(a)
 a.reload()
 a.locator('.daily').wait_for()
 assert a.locator('.agendaRow').count()==2
+assert a.get_by_role("link",name="Repo").is_visible()
+revision=db['revision']
+a.get_by_role('button',name='Open plan',exact=True).last.click()
+a.locator('.hero').wait_for()
+assert a.url.endswith('#/plans/plan-b')
+assert a.locator('h1').inner_text()=='Plan b'
+assert a.get_by_role("button",name="Edit schedule & settings").is_visible()
+click(a,'Edit schedule & settings')
+assert a.url.endswith('#/plans/plan-b/settings')
+a.reload()
+a.get_by_label('Daily minutes',exact=True).wait_for()
+assert a.get_by_label('Daily minutes',exact=True).input_value()=='60'
+a.go_back()
+a.locator('.hero').wait_for()
+assert a.locator('h1').inner_text()=='Plan b'
+a.get_by_label('Switch plan').select_option('0')
+assert a.locator('h1').inner_text()=='Plan a'
+assert a.get_by_text("Repo",exact=True).count()==0
+assert db['revision']==revision
+click(a,'Dashboard')
 a.get_by_label('Active · Plan a').uncheck()
 assert a.locator('.agendaRow').count()==1
 synced(a)

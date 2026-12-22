@@ -206,21 +206,22 @@ import { Dashboard, Settings, Evidence } from "./Workspace";
 import { normalize, portfolio } from "./portfolio";
 import { rule as evidenceRule, validateEvidence } from "./evidence";
 import { studyDays } from "./engine";
-const pages = [
-  "Dashboard",
-  "Overview",
-  "Courses",
-  "Milestones",
-  "Resources",
-  "History",
-  "Add",
-];
+import { address, destination, tabs } from "./navigation";
+import { PlanSummary } from "./Workspace";
 import DocLinks from "./DocLinks";
 import { Account } from "./Cloud";
 function App({ cloud }) {
   const [stored, set] = useState(() => cloud?.db || initial()),
-    db = React.useMemo(() => normalize(stored), [stored]),
-    [page, nav] = useState("Dashboard"),
+    library = React.useMemo(() => normalize(stored), [stored]),
+    [route, nav] = useState(() => destination(library, window.location.hash)),
+    page = route.page,
+    db = React.useMemo(
+      () => ({
+        ...library,
+        active: library.plans[route.index] ? route.index : library.active,
+      }),
+      [library, route.index],
+    ),
     [modal, open] = useState(null),
     [undo, remember] = useState(null),
     [week, move] = useState(null),
@@ -321,16 +322,31 @@ function App({ cloud }) {
       alert(e.message);
     }
   }
-  function visit(i, page, sid) {
-    if (i !== db.active) {
-      save({ ...db, active: i });
-      remember(null);
-    }
-    go(page);
+  function visit(i, page, sid, course) {
+    if (page === "Dashboard" && sid) nav({ index: i, page });
+    else go(page, i);
     if (sid) open(sid);
+    if (course) select(course);
   }
-  function go(x) {
-    nav(x);
+  function go(page, index = db.active, target = db) {
+    const hash = address(target.plans[index].config.id, page);
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    display({ index, page });
+  }
+  useEffect(() => {
+    function follow() {
+      display(destination(library, window.location.hash));
+    }
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, [library]);
+  useEffect(() => {
+    document.title =
+      (page === "Dashboard" ? "Dashboard" : c.title + " · " + page) +
+      " | Studyloom";
+  }, [page, c.title]);
+  function display(nextRoute) {
+    nav(nextRoute);
     select(null);
     filterCourse("*");
     mode("Build plan");
@@ -499,16 +515,20 @@ function App({ cloud }) {
             </span>
             Studyloom
           </button>
-          <nav>
-            {pages.map((x) => (
-              <button
-                key={x}
-                className={page === x ? "selected" : ""}
-                onClick={() => go(x)}
-              >
-                {x}
-              </button>
-            ))}
+          <nav aria-label="Workspace">
+            <button
+              className={page === "Dashboard" ? "selected" : ""}
+              onClick={() => go("Dashboard")}
+            >
+              Dashboard
+            </button>
+            <button
+              className={page !== "Dashboard" ? "selected" : ""}
+              onClick={() => go("Overview")}
+            >
+              {page === "Dashboard" ? "Overview" : "Plan home"}
+            </button>
+            <button onClick={() => add("Build plan")}>Add</button>
           </nav>
           <div className="tools">
             {undo && (
@@ -518,7 +538,7 @@ function App({ cloud }) {
                 onClick={() => {
                   save(undo);
                   remember(null);
-                  go("Overview");
+                  go("Dashboard", undo.active, undo);
                 }}
               >
                 <Undo2 />
@@ -529,9 +549,7 @@ function App({ cloud }) {
               value={db.active}
               onChange={(e) => {
                 if (e.target.value === "new") return go("Add");
-                save({ ...db, active: +e.target.value });
-                remember(null);
-                go("Overview");
+                visit(+e.target.value, "Overview");
               }}
             >
               {db.plans.map((v, i) => (
@@ -558,29 +576,45 @@ function App({ cloud }) {
             Storage unavailable. Export a backup before leaving.
           </p>
         )}
-        <div className="pageTitle">
+        <div className="pageTitle homeHeading">
           <div>
             <div className="eyebrow">
-              {page === "Overview"
-                ? c.provider || "Personal study plan"
-                : page === "Dashboard"
-                  ? "All active plans"
-                  : c.title}
+              {page === "Dashboard"
+                ? "Personal workspace"
+                : c.provider || "Study plan"}
             </div>
             <h1>
-              {page === "Overview"
-                ? c.title
+              {page === "Dashboard"
+                ? "Dashboard"
                 : page === "Add"
                   ? "Plan builder"
-                  : page}
+                  : c.title}
             </h1>
           </div>
-          <button className="outline" onClick={() => go("Plan settings")}>
-            <CalendarDays />
-            {fmt(t, true)}
-            <ChevronDown />
-          </button>
+          {page === "Dashboard" ? (
+            <button className="primary" onClick={() => add("Build plan")}>
+              + New plan
+            </button>
+          ) : (
+            <span className="planStatus">
+              {p.enabled ? "Active" : "Paused"} · {cal.minutes} min base
+            </span>
+          )}
         </div>
+        {page !== "Dashboard" && (
+          <nav className="planTabs" aria-label="Plan sections">
+            {tabs.map((x) => (
+              <button
+                key={x}
+                className={page === x ? "selected" : ""}
+                aria-current={page === x ? "page" : undefined}
+                onClick={() => go(x)}
+              >
+                {x === "Add" ? "Add content" : x}
+              </button>
+            ))}
+          </nav>
+        )}
         {page === "Dashboard" && (
           <Dashboard {...{ db, view, change, visit, t, add }} />
         )}
@@ -589,17 +623,6 @@ function App({ cloud }) {
             key={db.active}
             {...{ p, db, view, change, add, open, showCourse }}
           />
-        )}
-        {page !== "Dashboard" && page !== "Plan settings" && (
-          <div className="planNav">
-            <small>
-              {p.enabled ? "Active" : "Paused · excluded from dashboard"}
-            </small>
-            <button className="text" onClick={() => go("Plan settings")}>
-              <Settings2 />
-              Plan settings
-            </button>
-          </div>
         )}
         {page === "Add" && (
           <Importer
@@ -615,7 +638,12 @@ function App({ cloud }) {
                 else
                   d.active = d.plans.push({ ...candidate, enabled: true }) - 1;
               });
-              if (applied) go("Overview");
+              if (applied)
+                go(
+                  "Overview",
+                  adding ? db.active : db.plans.length,
+                  adding ? db : { plans: [...db.plans, candidate] },
+                );
             }}
           />
         )}
@@ -779,6 +807,7 @@ function App({ cloud }) {
               </section>
             </div>
             <aside>
+              <PlanSummary key={c.id} {...{ p, change, go, db, t }} />
               <Shelf
                 courses={courseList}
                 add={() => add("Add course")}
@@ -800,27 +829,6 @@ function App({ cloud }) {
                       : "This plan contains individual tasks."}
                   </p>
                 )}
-              </section>
-              <section className="pad">
-                <h3>Plan library</h3>
-                <p>Each plan has an independent calendar.</p>
-                {db.plans.map((v, i) => (
-                  <button
-                    key={i}
-                    className="library"
-                    onClick={() => {
-                      save({ ...db, active: i });
-                      remember(null);
-                      go("Overview");
-                    }}
-                  >
-                    {v.config.title}
-                    {i === db.active ? <Check /> : <ChevronRight />}
-                  </button>
-                ))}
-                <button className="outline" onClick={() => go("Add")}>
-                  + New plan
-                </button>
               </section>
             </aside>
           </div>
@@ -920,10 +928,12 @@ function App({ cloud }) {
                 : "Export to save"}{" "}
             · Studyloom
           </span>
-          <button onClick={() => download(c.id, c)}>
-            <Download />
-            Export config
-          </button>
+          {page !== "Dashboard" && (
+            <button onClick={() => download(c.id, c)}>
+              <Download />
+              Export config
+            </button>
+          )}
           <button onClick={() => download("studyloom-backup", db)}>
             <Download />
             Export progress
@@ -953,7 +963,7 @@ function App({ cloud }) {
                   const restored = normalize(value);
                   portfolio(restored, t);
                   save(restored);
-                  go("Overview");
+                  go("Dashboard", restored.active, restored);
                 }
               } catch (e) {
                 alert(e.message);
@@ -970,6 +980,14 @@ function App({ cloud }) {
                 {courseName(a)} · {a.label || type(a)} ·{" "}
                 {fmt(dates[a.sid], true)}
               </span>
+              {page === "Dashboard" && (
+                <button
+                  className="text planOrigin"
+                  onClick={() => go("Overview")}
+                >
+                  {c.title} <ChevronRight />
+                </button>
+              )}
               <h2>{a.title}</h2>
               <p>
                 {a.minutes} min · {type(a)} · {p.s[a.sid] || "Not started"}

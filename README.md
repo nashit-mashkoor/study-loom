@@ -121,3 +121,9 @@ Budgets add together by default. Optionally set a shared daily limit on the dash
 In Plan settings select the plan, a course or a task. Set an optional manual condition, record confirmation, or require a social proof URL. In JSON, criterion is a string and proof is a boolean at each level. The plan's taskProof sets the default for all tasks. A task can override this with proof set explicitly to true or false. Course and plan proof apply only to those outcomes. Task evidence is checked at the last session, including bulk completion. Existing session history remains intact when new requirements are applied. Studyloom stores links and confirmations and does not post, fetch or independently verify social content.
 
 Output resources include the plan Google Doc, custom named URLs and evidence. These, activation state, and the optional shared dailyLimit are in the progress backup and Supabase payload. They stay out of reusable configs. No database schema change is needed. Run checks/dashboard.py with the mock build for the multi-plan browser test.
+
+## Personal dashboard and plan pages
+
+The root URL and `#/dashboard` open the personal dashboard. It brings together the agenda, approaching milestones, pending confirmations, and output links across active plans. Paused plans remain in My plans so you can resume them.
+
+Choose Open plan to visit `#/plans/<plan-id>`. Each plan has local tabs for courses, milestones, resources, history, settings, and adding content. Its home page includes a schedule editor, pause control, next session, weekly calendar, notes, outputs, and completion requirements. The settings URL is `#/plans/<plan-id>/settings`. Bookmark either URL in your own browser. Navigation does not change activation or save a new progress revision. Links resolve against the signed-in learner's library and grant no access to another account.
