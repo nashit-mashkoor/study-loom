@@ -33,20 +33,6 @@ jobs:
       group: studyloom-production
       cancel-in-progress: false
     steps:
-      - name: Check Vercel configuration
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          missing=0
-          for key in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
-            if [[ -z "${!key}" ]]; then
-              echo "::error::Set $key in Settings > Secrets and variables > Actions."
-              missing=1
-            fi
-          done
-          exit "$missing"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -54,13 +40,15 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Resolve and verify the project serving study.nashit.dev
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node scripts/vercel-target.mjs
       - name: Install Vercel CLI
         run: npm install --global vercel@69.7.0
       - name: Pull production settings and build
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           vercel pull --yes --environment=production
           sed -i "/<head>/a\    <meta name=\"studyloom-commit\" content=\"$GITHUB_SHA\" />" index.html
@@ -81,8 +69,6 @@ jobs:
         if: steps.latest.outputs.deploy == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: vercel deploy --prebuilt --prod --yes
       - name: Verify study.nashit.dev serves this commit
         if: steps.latest.outputs.deploy == 'true'

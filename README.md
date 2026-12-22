@@ -6,13 +6,9 @@ Studyloom saves the full planner to a private Supabase row for each signed-in us
 
 [Studyloom CI and Vercel deployment](https://github.com/compsci4104/study-loom/actions/workflows/production.yml) tests and builds each branch push on Node 24. Only the latest successful main commit can deploy to production. The workflow also supports a manual run on main.
 
-For the existing project serving study.nashit.dev, add these [GitHub Actions repository secrets](https://github.com/compsci4104/study-loom/settings/secrets/actions). Keep all values out of Git and chat.
+Create a [Vercel token](https://vercel.com/account/tokens) scoped to the team that owns Studyloom, with access to read aliases, project settings and domains and deploy to production. Save it as **VERCEL_TOKEN** in [GitHub Actions repository secrets](https://github.com/compsci4104/study-loom/settings/secrets/actions/new). Keep it out of Git and chat. Select **Run workflow** on **main** after saving the token.
 
-- `VERCEL_TOKEN` — generate a [Vercel token](https://vercel.com/account/tokens) scoped to the team that owns Studyloom.
-- `VERCEL_ORG_ID` — the owning team ID, or the orgId from .vercel/project.json after linking to the existing project.
-- `VERCEL_PROJECT_ID` — the project ID in Vercel project settings, or projectId from the same file.
-
-After adding the secrets, open the workflow and select **Run workflow** on **main**. No new commit is needed. The first run may fail at the configuration check until all three values are present.
+This is the only required repository secret. The runner discovers the project and owner IDs through the Vercel API and checks that study.nashit.dev is a verified production domain for that project. If lookup fails the job stops before deploying.
 
 The workflow uses production settings, deploys the prebuilt output, then checks the public domain for the Git commit embedded during the build. A failed domain check means the desired version could not be verified, even if Vercel accepted the deployment. Check the domain mapping and competing deployments. If Vercel also deploys through its native Git integration, use only one production deployment path to avoid races.
 
