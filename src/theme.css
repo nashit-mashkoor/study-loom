@@ -1,0 +1,514 @@
+body {
+  --accent: #07675d;
+  --line: #dce6e2;
+  --quiet: #536968;
+  background: #f4f7f5;
+  color: #152f31;
+  accent-color: var(--accent);
+}
+p {
+  color: var(--quiet);
+}
+:focus-visible {
+  outline-color: #39998b !important;
+}
+.primary:hover {
+  background: #104943;
+}
+.primary {
+  box-shadow: 0 2px 3px #10362c14;
+}
+.icon:hover,
+.outline:hover,
+.agendaRow:hover,
+.session:hover,
+.assignHead:hover,
+.library:hover,
+.gateMini:hover {
+  background: #ecf6f2;
+}
+input,
+textarea,
+select,
+.outline,
+.icon {
+  border-color: #cfdcd7;
+}
+section,
+dialog,
+.courseCard {
+  border-color: var(--line);
+  box-shadow: 0 4px 12px #102e2906;
+  border-radius: 17px;
+}
+dialog {
+  box-shadow: 0 20px 100px #102e2940;
+}
+dialog::backdrop {
+  background: #082b2b70;
+  backdrop-filter: blur(3px);
+}
+header {
+  box-shadow: 0 2px 14px #152c2505;
+}
+.top nav button {
+  font-size: 14px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+}
+.top nav {
+  gap: 4px;
+}
+nav .selected,
+.top nav button:hover,
+.planStatus,
+.taskKind,
+.gateMini {
+  background: #e2f2ec;
+  color: #075e50;
+}
+.planStatus {
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-weight: 650;
+}
+.planTabs {
+  position: relative;
+  gap: 4px;
+  padding: 5px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  scrollbar-width: thin;
+}
+.planTabs button {
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 9px;
+  flex: 1;
+}
+.planTabs button.selected {
+  color: white;
+  background: var(--accent);
+}
+.account {
+  margin-top: 12px;
+  gap: 12px;
+}
+.account > button {
+  min-height: 32px;
+}
+.account > button[aria-label="Sync now"] {
+  border-radius: 30px;
+  background: #e2f2ec;
+  padding: 5px 12px;
+}
+.eyebrow {
+  text-transform: uppercase;
+}
+.homeHeading {
+  margin-top: 23px;
+}
+.workspace .daily,
+.hero {
+  background: #123c3b;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.daily {
+  padding: 28px;
+}
+.daily .light {
+  margin-top: 8px;
+}
+.daily h2,
+.daily p {
+  max-width: 70%;
+}
+.daily h2 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  letter-spacing: -1px;
+}
+.daily p,
+.daily small,
+.hero .eyebrow,
+.hero .meta {
+  color: #d4eee6;
+}
+.daily .landscape,
+.hero .landscape {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: auto;
+  width: 59%;
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
+  z-index: -1;
+}
+.hero .landscape {
+  width: 63%;
+}
+.heroBody {
+  background: linear-gradient(90deg, #123c3b 20%, #123c3b99 80%, transparent);
+}
+.light {
+  color: #123c3b;
+  background: #ffdf9f;
+}
+.light:hover {
+  background: #ffedc8;
+  color: #123c3b;
+}
+.agendaDate,
+.taskKind,
+.wordmark,
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.agendaDate svg {
+  color: var(--accent);
+}
+.taskKind {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  justify-content: center;
+}
+.agendaRow strong {
+  display: block;
+  line-height: 1.38;
+  font-weight: 680;
+}
+.agendaRow small {
+  font-size: 12px;
+}
+.agendaRow > .fill {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.agendaRow > small {
+  background: #f1f5f3;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-weight: 650;
+}
+.agendaRow:last-child {
+  padding-bottom: 4px;
+}
+.planLine > .between:first-child .text {
+  font-size: 16px;
+  text-align: left;
+  color: #183d39;
+}
+.planLine .tick {
+  font-size: 12px;
+}
+.planLine .tick input {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  border: 0;
+  background: #8a9996;
+  padding: 3px;
+  margin: 0;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.planLine .tick input:checked {
+  background: var(--accent);
+}
+.planLine .tick input:before {
+  display: block;
+  content: "";
+  background: white;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.planLine .tick input:checked:before {
+  transform: translateX(14px);
+}
+progress::-webkit-progress-bar {
+  background: #e8f0ec;
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.gate,
+.proofBox,
+.importer pre,
+.importer textarea {
+  background: #f5f9f7;
+  border-color: var(--line);
+}
+.switches,
+.buttons {
+  flex-wrap: wrap;
+}
+.authShell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  background: white;
+}
+.authArt {
+  background: #123c3b;
+  color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(36px, 5vw, 100px);
+  padding-top: 7vh;
+  min-height: 720px;
+}
+.wordmark {
+  font-weight: 760;
+  letter-spacing: -1px;
+  font-size: 25px;
+}
+.wordmark svg {
+  width: 32px;
+  height: 32px;
+  color: #ffde9f;
+}
+.authArt .landscape {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  z-index: -1;
+}
+.intro {
+  margin-top: clamp(70px, 11vh, 145px);
+}
+.intro h2 {
+  font-size: clamp(44px, 4.3vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+.intro p {
+  color: #d4ebe6;
+  font-size: clamp(16px, 1.3vw, 23px);
+  max-width: 390px;
+  margin-top: 20px;
+  line-height: 1.55;
+}
+.authPane {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 44px 7%;
+}
+.authForm {
+  width: min(100%, 400px);
+  min-width: 0;
+}
+.authForm h1 {
+  font-size: 36px;
+}
+.authForm p {
+  margin: 10px 0 30px;
+  font-size: 16px;
+}
+.authForm form {
+  display: grid;
+  gap: 19px;
+}
+.authForm label {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+.field {
+  position: relative;
+  color: var(--quiet);
+}
+.field input {
+  height: 51px;
+  padding: 0 45px;
+  color: #142e2c;
+  border-radius: 11px;
+  font-size: 16px;
+}
+.field > svg {
+  position: absolute;
+  left: 16px;
+}
+.field button {
+  position: absolute;
+  right: 0;
+  width: 46px;
+  height: 44px;
+}
+.authForm a {
+  font-size: 14px;
+}
+.forgot {
+  justify-self: end;
+  margin-top: -8px;
+}
+.authForm .primary {
+  font-size: 16px;
+  min-height: 50px;
+  margin-top: 4px;
+}
+.authFoot {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 24px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.authForm [role="alert"] {
+  color: #93281a;
+  background: #fff2ee;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 14px;
+}
+.mailIcon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+@media (min-aspect-ratio: 17/10) {
+  .authArt .landscape {
+    bottom: -10vw;
+  }
+}
+@media (max-width: 800px) {
+  .authShell {
+    display: block;
+  }
+  .authArt {
+    padding: 29px 6%;
+    min-height: 0;
+  }
+  .intro {
+    display: none;
+  }
+  .authArt .landscape {
+    width: 210px;
+    bottom: -35px;
+    mask-image: linear-gradient(90deg, transparent, #000 64%);
+  }
+  .authPane {
+    padding: 45px 6%;
+  }
+  .authForm h1 {
+    font-size: 31px;
+  }
+  .top nav button {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .top nav {
+    height: 54px;
+  }
+  .account {
+    gap: 6px 12px;
+  }
+  .account > span {
+    width: 100%;
+  }
+  .account > button {
+    font-size: 12px;
+  }
+  .planTabs button {
+    padding: 10px 12px;
+  }
+  .workspace:has(.daily) > div:last-child > section:first-child {
+    order: 0;
+  }
+  .workspace:has(.daily) > div:first-child > section:nth-child(2) {
+    order: -1;
+  }
+  .daily {
+    padding: 20px;
+  }
+  .daily h2,
+  .daily p {
+    max-width: 85%;
+  }
+  .agendaRow {
+    gap: 8px;
+  }
+  .agendaRow > svg {
+    display: none;
+  }
+  .taskKind {
+    width: 32px;
+    height: 35px;
+  }
+  .tools select {
+    max-width: 30vw;
+  }
+  .heroBody {
+    max-width: 92%;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .top nav svg,
+  .taskKind {
+    display: none;
+  }
+  .authArt .landscape {
+    width: 160px;
+  }
+  .top nav button {
+    padding: 0 6px;
+  }
+  .account {
+    gap: 5px;
+  }
+  .account > button {
+    font-size: 11px;
+  }
+}
+.authForm form {
+  border: none;
+  background: none;
+  padding: 0;
+}
+.hero .meta {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+.hero .meta svg {
+  align-self: flex-start;
+}
+@media (min-width: 801px) {
+  .authArt .landscape {
+    bottom: -1px;
+    max-height: 56%;
+    object-fit: cover;
+  }
+}
+@media (min-width: 801px) and (min-aspect-ratio: 17/10) {
+  .authArt .landscape {
+    bottom: -3vw;
+  }
+}
+@media (min-width: 801px) and (min-aspect-ratio: 2/1) {
+  .intro {
+    margin-top: 7vh;
+  }
+  .intro h2 {
+    font-size: 54px;
+  }
+  .authArt .landscape {
+    bottom: -8vw;
+  }
+}

@@ -4,7 +4,17 @@ import { revise } from "./store";
 import { pending, rule } from "./evidence";
 import DocLinks from "./DocLinks";
 import Requirements from "./Requirements";
-import { Settings2, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Landscape } from "./Auth";
+import {
+  Play,
+  BookOpen,
+  ClipboardList,
+  Code2,
+  CalendarDays,
+  Settings2,
+  ArrowUpRight,
+  ChevronRight,
+} from "lucide-react";
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function Link({ url, children }) {
   return (
@@ -51,8 +61,10 @@ export function Dashboard({ db, view, change, visit, t, add }) {
     <div className="workspace">
       <div>
         <section className="pad daily">
+          <Landscape />
           <small>
-            {fmt(t, true)} · {active.length} active plans
+            {fmt(t, true)} · {active.length} active{" "}
+            {active.length === 1 ? "plan" : "plans"}
           </small>
           <h2>{sum(grouped.get(t) || [])} min remaining today</h2>
           <p>
@@ -61,6 +73,17 @@ export function Dashboard({ db, view, change, visit, t, add }) {
               ? db.dailyLimit + " min shared limit"
               : "Independent plan budgets"}
           </p>
+          {grouped.get(t)?.length > 0 && (
+            <button
+              className="light"
+              onClick={() => {
+                const { i, a } = grouped.get(t)[0];
+                visit(i, "Dashboard", a.sid);
+              }}
+            >
+              <Play /> Review next task
+            </button>
+          )}
         </section>
         {!active.length ? (
           <section className="pad">
@@ -75,7 +98,8 @@ export function Dashboard({ db, view, change, visit, t, add }) {
         {[...grouped].slice(0, range).map(([d, rows]) => (
           <section className="pad" key={d}>
             <div className="between">
-              <h3>
+              <h3 className="agendaDate">
+                <CalendarDays />
                 {d === t
                   ? "Today"
                   : days[(day(d) || 7) - 1] + " · " + fmt(d, true)}
@@ -88,6 +112,17 @@ export function Dashboard({ db, view, change, visit, t, add }) {
                 key={i + ":" + a.sid}
                 onClick={() => visit(i, "Dashboard", a.sid)}
               >
+                <span className="taskKind">
+                  {/lecture|video/i.test(db.plans[i].types[a.sid] || a.type) ? (
+                    <Play />
+                  ) : /reading/i.test(db.plans[i].types[a.sid] || a.type) ? (
+                    <BookOpen />
+                  ) : /project/i.test(db.plans[i].types[a.sid] || a.type) ? (
+                    <Code2 />
+                  ) : (
+                    <ClipboardList />
+                  )}
+                </span>
                 <span className="fill">
                   <small>
                     {db.plans[i].config.title} ·{" "}

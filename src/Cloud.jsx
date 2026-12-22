@@ -1,81 +1,64 @@
 import React, { useEffect, useState, useRef } from "react";
+import Auth from "./Auth";
 import { createClient } from "@supabase/supabase-js";
-import { Cloud, RefreshCw, LogOut, Layers } from "lucide-react";
+import { Cloud, RefreshCw, LogOut } from "lucide-react";
 import { initial, KEY, restore, starter, download } from "./store";
 import { fresh } from "./engine";
 const endpoint = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const client =
-  endpoint && key
-    ? createClient(endpoint, key, { auth: { detectSessionInUrl: false } })
-    : null;
-function Login() {
-  const [message, msg] = useState(""),
-    [busy, set] = useState(false);
-  return (
-    <main className="login">
-      <section className="pad">
-        <span className="logo">
-          <Layers /> Studyloom
-        </span>
-        <h1>Welcome back</h1>
-        <p>Sign in to continue your study plan on this device.</p>
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            set(true);
-            msg("");
-            try {
-              const { error } = await client.auth.signInWithPassword(
-                Object.fromEntries(new FormData(e.currentTarget)),
-              );
-              if (error) throw error;
-            } catch (err) {
-              msg(err.message);
-            } finally {
-              set(false);
-            }
-          }}
-        >
-          <label>
-            Email
-            <input type="email" name="email" autoComplete="username" required />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              name="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
-          {message && (
-            <p role="alert" className="warn">
-              {message}
-            </p>
-          )}
-          <button disabled={busy} className="primary">
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
-      </section>
-    </main>
-  );
-}
+const params = new URLSearchParams(location.hash.slice(1));
+const callback =
+  params.has("access_token") &&
+  ["signup", "recovery"].includes(params.get("type"));
+const recovery = callback && params.get("type") === "recovery";
+const invalid =
+  params.has("error") || new URLSearchParams(location.search).has("error");
+const client = createClient(endpoint, key, {
+  auth: { detectSessionInUrl: callback },
+});
+
 export function Account({ children }) {
-  const [user, set] = useState(undefined);
+  const [user, set] = useState(undefined),
+    [reset, showReset] = useState(recovery);
   useEffect(() => {
-    if (!client) return;
-    const { data } = client.auth.onAuthStateChange((event, session) =>
-      set(session?.user || null),
-    );
+    const { data } = client.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") showReset(true);
+      if (event === "SIGNED_OUT") showReset(false);
+      if (
+        location.protocol !== "file:" &&
+        (callback || invalid || (session && location.pathname !== "/"))
+      )
+        history.replaceState(
+          null,
+          "",
+          event === "SIGNED_OUT"
+            ? "/"
+            : "/" + (location.hash.startsWith("#/") ? location.hash : ""),
+        );
+      set(session?.user || null);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
-  if (!client) return children(null);
   if (user === undefined)
     return <p className="login">Checking your account…</p>;
-  if (!user) return <Login />;
+  if (reset && user)
+    return (
+      <Auth client={client} page="reset" finish={() => showReset(false)} />
+    );
+  if (!user)
+    return (
+      <Auth
+        client={client}
+        invalid={invalid || callback}
+        page={
+          recovery || location.pathname === "/forgot-password"
+            ? "forgot"
+            : location.pathname === "/signup"
+              ? "signup"
+              : "login"
+        }
+      />
+    );
   return (
     <Workspace key={user.id} user={user}>
       {children}

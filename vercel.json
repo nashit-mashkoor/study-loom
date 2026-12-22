@@ -1,5 +1,9 @@
 {
   "framework": "vite",
+  "rewrites": [
+    { "source": "/signup", "destination": "/index.html" },
+    { "source": "/forgot-password", "destination": "/index.html" }
+  ],
   "buildCommand": "npm run build",
   "outputDirectory": "dist"
 }

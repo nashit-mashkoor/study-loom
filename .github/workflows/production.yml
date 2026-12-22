@@ -23,6 +23,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://mock.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_test
 
   production:
     if: github.ref == 'refs/heads/main' && github.repository == 'nashit-mashkoor/study-loom'

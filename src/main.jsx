@@ -52,84 +52,9 @@ import {
 import { initial, download, restore, KEY, starter } from "./store";
 import Importer from "./Importer";
 import "./style.css";
-const range = (n) => Array.from({ length: n }, (_, i) => i);
-function Scene() {
-  return (
-    <svg
-      className="scene"
-      viewBox="0 0 540 260"
-      preserveAspectRatio="xMaxYMid slice"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="sun" x2="0" y2="1">
-          <stop stopColor="#ffdfaf" />
-          <stop offset="1" stopColor="#ffa09c" />
-        </linearGradient>
-        <linearGradient id="fade">
-          <stop stopColor="#1d1c43" />
-          <stop offset="1" stopColor="#1d1c43" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {range(48).map((i) => (
-        <circle
-          key={i}
-          fill="#fff"
-          opacity={0.25 + (i % 4) * 0.15}
-          cx={(i * 97) % 530}
-          cy={(i * i * 11) % 148}
-          r={(i % 3) * 0.38 + 0.4}
-        />
-      ))}
-      <circle cx="388" cy="112" r="68" fill="url(#sun)" />
-      {range(3).map((i) => (
-        <circle
-          key={i}
-          cx="388"
-          cy="112"
-          r={80 + i * 17}
-          fill="none"
-          stroke="#ffe5de"
-          opacity=".15"
-        />
-      ))}
-      {["#7267cc", "#454198", "#302c72", "#191b4b"].map((color, j) => {
-        const points = range(109).map((i) => {
-          let x = i * 5;
-          return [
-            x,
-            142 +
-              j * 31 +
-              Math.sin(x / 72 + j * 1.8) * 33 +
-              Math.cos(x / 29 + j * 3) * 12 -
-              0.06 * x,
-          ];
-        });
-        return (
-          <g key={color}>
-            <polygon
-              fill={color}
-              points={points.join(" ") + " 540,300 0,300"}
-            />
-            {range(24).map((b) => (
-              <polyline
-                key={b}
-                points={points
-                  .map(([x, y]) => [x, y + b * (4.8 + 1.3 * Math.sin(x / 65))])
-                  .join(" ")}
-                fill="none"
-                stroke="#c0bfff"
-                opacity={j === 3 ? 0.32 : 0.46}
-                strokeWidth=".8"
-              />
-            ))}
-          </g>
-        );
-      })}
-      <rect width="335" height="260" fill="url(#fade)" />
-    </svg>
-  );
-}
+import { Landscape } from "./Auth";
+import { LayoutDashboard, PanelsTopLeft, Plus } from "lucide-react";
+import "./theme.css";
 function Dialog({ children, onClose }) {
   const ref = useRef();
   useEffect(() => {
@@ -520,15 +445,19 @@ function App({ cloud }) {
               className={page === "Dashboard" ? "selected" : ""}
               onClick={() => go("Dashboard")}
             >
-              Dashboard
+              <LayoutDashboard /> Dashboard
             </button>
             <button
               className={page !== "Dashboard" ? "selected" : ""}
               onClick={() => go("Overview")}
             >
+              <PanelsTopLeft />
               {page === "Dashboard" ? "Overview" : "Plan home"}
             </button>
-            <button onClick={() => add("Build plan")}>Add</button>
+            <button onClick={() => add("Build plan")}>
+              <Plus />
+              Add
+            </button>
           </nav>
           <div className="tools">
             {undo && (
@@ -579,9 +508,7 @@ function App({ cloud }) {
         <div className="pageTitle homeHeading">
           <div>
             <div className="eyebrow">
-              {page === "Dashboard"
-                ? "Personal workspace"
-                : c.provider || "Study plan"}
+              {page === "Dashboard" ? "All plans" : c.provider || "Study plan"}
             </div>
             <h1>
               {page === "Dashboard"
@@ -607,6 +534,14 @@ function App({ cloud }) {
               <button
                 key={x}
                 className={page === x ? "selected" : ""}
+                ref={(el) => {
+                  if (
+                    el &&
+                    page === x &&
+                    el.parentElement.scrollWidth > el.parentElement.clientWidth
+                  )
+                    el.parentElement.scrollLeft = el.offsetLeft - 40;
+                }}
                 aria-current={page === x ? "page" : undefined}
                 onClick={() => go(x)}
               >
@@ -668,7 +603,7 @@ function App({ cloud }) {
           <div className="grid">
             <div className="left">
               <div className="hero">
-                <Scene />
+                <Landscape />
                 <div className="heroBody">
                   <div className="eyebrow">
                     <i />

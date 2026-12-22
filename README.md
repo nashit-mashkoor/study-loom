@@ -15,10 +15,10 @@ The workflow uses production settings, deploys the prebuilt output, then checks 
 ## Deploy with sync
 
 1. In the previous Studyloom or Agent Studies app, use Export progress to keep a JSON backup. Keep the backup private and outside this folder.
-2. Open [your Supabase SQL Editor](https://supabase.com/dashboard/project/your-project-ref/sql/new). Run [supabase/setup.sql](supabase/setup.sql) to create the progress table and its row-level access rules. The script can be run again without deleting progress.
-3. For personal use, disable **Allow new users to sign up** in Authentication settings. Leave email/password sign-in enabled. In Authentication → Users → Add user, create your own account with a strong password and mark the email confirmed. Use the same account on all devices. There is no public registration or reset form in the app. Manage passwords in Supabase.
-4. This build already includes the project URL and public client key in vite.config.js. No Vercel variables are needed. Never use a secret or service role key. Keep this app private and disable public registration for a personal deployment.
-5. Extract the ZIP and push its contents to a private Git repository with package.json at the root. Import it at [Vercel](https://vercel.com/new) as a Vite project using Node 24. Remove any stale Supabase overrides from earlier releases.
+2. Open [your Supabase SQL Editor](https://supabase.com/dashboard/projects). Run [supabase/setup.sql](supabase/setup.sql) to create the progress table and its row-level access rules. The script can be run again without deleting progress.
+3. Enable email sign-in, sign-ups and email confirmation in Supabase Auth. Set Site URL to the production origin and allow the exact homepage URL including the trailing slash (https://study.nashit.dev/ for Studyloom). Both confirmation and recovery return there. Configure a production SMTP provider for delivery to external users. Test /signup and /forgot-password with an inbox you control.
+4. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY under the Vercel project's production environment variables. Both become public in the client bundle. Never use server secrets or passwords. The CI test build uses mock values.
+5. Use Node 24 and Vite in Vercel. Configure preview deployments with a separate test project if needed.
 6. Deploy. Open the production HTTPS address, sign in and wait for Synced. If the same browser already holds a local plan you can upload it on first sign-in. Otherwise use Import progress once to restore your saved JSON. This replaces the account's full library. Wait for Synced again. On your other devices simply sign in at the same URL. Do not re-import older backups there.
 7. Check the deployment by adding a note, waiting for Synced, then opening the same session on your phone. The sync button refreshes immediately. Redeploy after changing environment variables.
 
@@ -33,7 +33,8 @@ To use a different project, override both VITE_SUPABASE_URL and VITE_SUPABASE_PU
 
 ## Local development
 
-Use Node 24 and run npm ci, npm test, then npm run dev. The default points to the configured live project. For a separate development database, set both overrides in .env.local first. Run npm run build for dist/index.html.
+Copy .env.example to .env.local and fill both values from a development project. Use Node 24 and run npm ci, npm test, then npm run dev. Run npm run build for dist/index.html. Production builds require explicit configuration.
+
 
 ## Additional verification
 
@@ -137,3 +138,5 @@ Output resources include the plan Google Doc, custom named URLs and evidence. Th
 The root URL and `#/dashboard` open the personal dashboard. It brings together the agenda, approaching milestones, pending confirmations, and output links across active plans. Paused plans remain in My plans so you can resume them.
 
 Choose Open plan to visit `#/plans/<plan-id>`. Each plan has local tabs for courses, milestones, resources, history, settings, and adding content. Its home page includes a schedule editor, pause control, next session, weekly calendar, notes, outputs, and completion requirements. The settings URL is `#/plans/<plan-id>/settings`. Bookmark either URL in your own browser. Navigation does not change activation or save a new progress revision. Links resolve against the signed-in learner's library and grant no access to another account.
+
+Run `python checks/auth.py` after the mock build to test sign-up, the email recovery flow, expired links and password changes. The test intercepts network requests and never sends email.
