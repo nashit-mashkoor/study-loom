@@ -61,3 +61,26 @@ if (
     appendFileSync(process.env.GITHUB_ENV, name + "=" + value + "\n");
   }
 }
+
+// One-time migration before removing the existing public build defaults.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync("vite.config.js", "utf8");
+  const values = {
+    VITE_SUPABASE_URL: source.match(/"(https:\/\/[a-z0-9]+\.supabase\.co)"/)?.[1],
+    VITE_SUPABASE_PUBLISHABLE_KEY: source.match(/"(sb_publishable_[\w-]{20,})"/)?.[1],
+  };
+  const { VERCEL_PROJECT_ID: id, VERCEL_ORG_ID: team } = await resolveTarget(process.env.VERCEL_TOKEN);
+  const url = "https://api.vercel.com/v10/projects/" + id + "/env?teamId=" + encodeURIComponent(team);
+  const headers = {Authorization: "Bearer " + process.env.VERCEL_TOKEN, "Content-Type":"application/json"};
+  const list = await fetch(url.replace("/v10/", "/v9/"), { headers, redirect:"error" });
+  if (!list.ok) throw Error("Could not list settings " + list.status);
+  const {envs} = await list.json();
+  for(const [key,value] of Object.entries(values)){
+    if(!value) throw Error("Missing public setting");
+    if(envs.some(e=>e.key===key && e.target.includes("production"))) continue;
+    const r = await fetch(url, {headers, redirect:"error", method:"POST",body:JSON.stringify({key,value,target:["production"],type:"encrypted"})});
+    if(!r.ok || (await r.json()).failed?.length) throw Error("Could not configure "+key+" HTTP "+r.status);
+  }
+  console.log("Production client settings present");
+}
