@@ -44,6 +44,12 @@ A plan is a calendar with its own time budget, start, skipped days and learner h
 - **Add tasks** targets an existing course or shared work. Supply new tasks and milestones only. To express a cross-course dependency reference a task ID from the active plan. **Update plan** uses the full config and requires stable IDs. Use this to change course order or links. You can build a new plan from a subset if you want to keep the original intact.
 - **Milestones**, **Resources** and **History** filter by course. Use a session to record completion, type and notes. Use the milestone dialog for personal date targets and work links.
 
+### Google Docs notes
+
+Choose **Overview → Plan notes → Link plan doc** to set a default, or leave it empty. Open any task and choose **Link task doc** to give it a separate document or a direct link to a heading or bookmark. All sessions of a split task use the same override. To revert, select **Edit link → Use plan doc**. The overview lists linked task documents. You can also use the built-in text notes.
+
+**Create a Google Doc** opens Google Docs in a new tab. Paste the document link back into Studyloom. The app stores links in personal progress, including sync and backups, and excludes them from reusable configs and LLM prompts. It does not request Google Drive access, read the documents, back up their contents or change sharing permissions. Treat progress exports as private.
+
 ### Existing data and rollback
 
 No SQL migration is required for this release. The existing Supabase row and revision checks remain unchanged. Loading the previous AI agents plan derives its course memberships from the original IDs in memory. Other flat version 2 plans appear as a single course. The view does not write an upgrade to the server on page load. Older Agent Studies backups are still supported. The original session keys stay in place.

@@ -1,3 +1,4 @@
+import { validateDocs } from "./documents.js";
 import {
   fresh,
   check,
@@ -103,6 +104,7 @@ export function restore(obj) {
   );
   for (const p of obj.plans) {
     compile(p.config);
+    validateDocs(p);
     check(
       valid(p.start) && Array.isArray(p.off) && p.off.every(valid),
       "Invalid schedule.",
@@ -184,5 +186,6 @@ export function revise(p, c) {
         after.groups.has(id),
         "Keep the milestone with saved settings: " + id,
       );
+  validateDocs({ ...p, config: c });
   return { ...p, config: c };
 }

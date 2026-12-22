@@ -209,6 +209,7 @@ const pages = [
   "History",
   "Add",
 ];
+import DocLinks from "./DocLinks";
 import { Account } from "./Cloud";
 function App({ cloud }) {
   const [db, set] = useState(() => cloud?.db || initial()),
@@ -354,6 +355,7 @@ function App({ cloud }) {
               x.phase,
               type(x),
               x.minutes + " min",
+              p.docs?.[x.id] ? "Task doc" : "",
               locked && !ok ? "Locked" : "",
             ]
               .filter(Boolean)
@@ -644,6 +646,7 @@ function App({ cloud }) {
                   )}
                 </div>
               </div>
+              <DocLinks key={db.active} p={p} change={change} index />
               <section className="stats">
                 <div>
                   <small>Progress</small>
@@ -910,6 +913,7 @@ function App({ cloud }) {
                   <ChevronRight />
                 </button>
               )}
+              {!a.buffer && <DocLinks p={p} task={a} change={change} />}
               {gate(a)}
               {links([a])}
               <p className="description">{a.description}</p>
@@ -1099,6 +1103,7 @@ function App({ cloud }) {
           ) : (
             <>
               <h2>Plan settings</h2>
+              <DocLinks p={p} change={change} />
               <p>
                 {c.title} · {cal.minutes} minutes · {weekLabel}. Unfinished
                 sessions move forward automatically.

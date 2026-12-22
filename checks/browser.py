@@ -81,4 +81,34 @@ click(a,'Sign out')
 a.get_by_label('Password').wait_for()
 print('signed out',err)
 assert not err
+a.context.close();z.context.close()
+db=None
+a=launch()
+plan='https://docs.google.com/document/d/example/edit'
+task=plan+'#heading=h.abc'
+def link(p,label,value):
+ click(p,label)
+ p.locator('.docBox input').fill(value)
+ click(p,'Save link')
+link(a,'Link plan doc',plan)
+click(a,'Open session')
+assert a.locator('dialog .docBox a').first.get_attribute('href')==plan
+link(a,'Link task doc',task)
+assert a.locator('dialog .docBox a').first.get_attribute('href')==task
+click(a,'Close')
+synced(a)
+z=launch()
+assert z.locator('.docRow a').first.get_attribute('href')==task
+z.set_viewport_size({'width':390,'height':844})
+click(z,'Open session')
+assert z.locator('dialog .docBox a').first.get_attribute('href')==task
+assert z.evaluate('document.querySelector("dialog").scrollWidth<=390')
+z.locator('dialog .docBox button').first.click()
+click(z,'Use plan doc')
+assert z.locator('dialog .docBox a').first.get_attribute('href')==plan
+click(z,'Close')
+synced(z)
+assert 'course-0' not in db['payload']['plans'][0]['docs']
+assert not err
+print('Docs sync and mobile override passed')
 b.close();w.stop()
