@@ -151,6 +151,8 @@ function sameDefinition(a, b) {
       "label",
       "phase",
       "exclusive",
+      "criterion",
+      "proof",
     ].every((k) => a[k] === b[k]) &&
     JSON.stringify(a.prerequisites) === JSON.stringify(b.prerequisites) &&
     JSON.stringify(a.resources) === JSON.stringify(b.resources)

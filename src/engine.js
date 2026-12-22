@@ -1,3 +1,4 @@
+import { pending } from "./evidence.js";
 import { completion, validateRequirements } from "./completion.js";
 export const iso = (d) =>
     [
@@ -70,14 +71,42 @@ function list(x) {
 }
 export const calendar = (c) =>
   c.calendar ?? { minutes: 90, days: [1, 2, 3, 4, 5, 6] };
-export const allowed = (p, d) => calendar(p.config).days.includes(day(d) || 7);
+export function weekday(c, n) {
+  const cal = calendar(c);
+  return cal.weekdays?.[n] ?? (cal.days.includes(n) ? cal.minutes : 0);
+}
+export const capacity = (p, d) =>
+  calendar(p.config).dates?.[d] ?? weekday(p.config, day(d) || 7);
+export const allowed = (p, d) => capacity(p, d) > 0;
+export const studyDays = (c) =>
+  [1, 2, 3, 4, 5, 6, 7].filter((n) => weekday(c, n) > 0);
+
 export function compile(c) {
   fields(
     c,
-    "version id title provider resources tasks milestones calendar courses requirements",
+    "version id title provider resources tasks milestones calendar courses requirements taskProof proof criterion",
   );
   const { minutes: cap, days } = calendar(c);
-  fields(calendar(c), "minutes days");
+  fields(calendar(c), "minutes days weekdays dates");
+  for (const name of ["weekdays", "dates"]) {
+    const table = calendar(c)[name];
+    if (table === undefined) continue;
+    check(
+      table && typeof table === "object" && !Array.isArray(table),
+      "Invalid calendar overrides.",
+    );
+    for (const [key, value] of Object.entries(table))
+      check(
+        (name === "dates" ? valid(key) : /^[1-7]$/.test(key)) &&
+          Number.isInteger(value) &&
+          value >= 0 &&
+          value <= 480,
+        "Invalid calendar override " + key,
+      );
+  }
+  if ("taskProof" in c)
+    check(typeof c.taskProof === "boolean", "Invalid task proof policy.");
+
   check(
     Number.isInteger(cap) && cap >= 10 && cap <= 480,
     "Daily minutes must be an integer from 10 to 480.",
@@ -102,7 +131,7 @@ export function compile(c) {
       "Include at least one course.",
     );
     for (const item of c.courses) {
-      fields(item, "id title provider requirements partial");
+      fields(item, "id title provider requirements partial proof criterion");
       id(item.id);
       text(item.title);
       if (item.provider !== undefined) text(item.provider);
@@ -161,10 +190,15 @@ export function compile(c) {
     check(!groups.has(g.id), "Duplicate milestone " + g.id);
     groups.set(g.id, { ...g, items: [] });
   }
+  const largest = Math.max(...studyDays(c).map((n) => weekday(c, n)));
+  const pieces = (a) =>
+    /^(lecture|video)$/i.test(a.type.trim())
+      ? 1
+      : Math.ceil(a.minutes / Math.min(cap, largest));
   for (const a of c.tasks) {
     fields(
       a,
-      "id title type minutes prerequisites milestone description resources label phase url exclusive course",
+      "id title type minutes prerequisites milestone description resources label phase url exclusive course proof criterion",
     );
     id(a.id);
     ownership(a);
@@ -184,7 +218,7 @@ export function compile(c) {
       "Invalid minutes for " + a.id,
     );
     check(
-      !/^(lecture|video)$/i.test(a.type.trim()) || a.minutes <= cap,
+      !/^(lecture|video)$/i.test(a.type.trim()) || a.minutes <= largest,
       "Lecture exceeds the daily budget. Check " + a.id,
     );
     if ("milestone" in a)
@@ -195,12 +229,22 @@ export function compile(c) {
         "Task and milestone must belong to the same course: " + a.id,
       );
     tasks.set(a.id, a);
+    check(largest > 0, "Choose at least one recurring study day.");
     const u = a.milestone || a.id;
     if (!units.has(u)) units.set(u, []);
     units.get(u).push(a);
-    const n = Math.ceil(a.minutes / cap);
+    const n = pieces(a);
     refs.set(a.id, n === 1 ? a.id : a.id + "#" + n);
   }
+  for (const scope of [c, ...(c.courses || []), ...c.tasks]) {
+    if ("proof" in scope)
+      check(
+        typeof scope.proof === "boolean",
+        "Expected true or false for proof.",
+      );
+    if ("criterion" in scope) text(scope.criterion, 500);
+  }
+  check(studyDays(c).length, "Choose at least one recurring study day.");
   validateRequirements(c, check, id, text, list, fields);
   for (const owner of owners)
     check(
@@ -252,7 +296,7 @@ export function compile(c) {
       pending.add(a.id);
       for (const r of a.prerequisites)
         if (tasks.get(r).milestone === a.milestone) emit(tasks.get(r));
-      const n = Math.ceil(a.minutes / cap);
+      const n = pieces(a);
       for (let j = 0; j < n; j++) {
         const sid = j ? a.id + "#" + (j + 1) : a.id;
         const deps = [
@@ -266,6 +310,7 @@ export function compile(c) {
         const item = {
           ...a,
           sid,
+          lastPart: j === n - 1,
           deps,
           title: a.title + (n > 1 ? " · " + (j + 1) + "/" + n : ""),
           minutes: Math.floor(a.minutes / n) + (j < a.minutes % n ? 1 : 0),
@@ -307,6 +352,10 @@ export function mark(p, a, status, d) {
   if (["In progress", "Done"].includes(status)) {
     check(!missing(p, a).length, "Finish prerequisites first.");
     if (status === "Done") {
+      if (!a.buffer && a.lastPart !== false) {
+        const conditions = pending(p, a.id);
+        check(!conditions.length, conditions.join(" · "));
+      }
       check(
         valid(d) && allowed(p, d) && d <= today(),
         "Use a scheduled weekday through today.",
@@ -330,21 +379,32 @@ export function schedule(p, t = today()) {
     stats = [],
     all = [...sessions.values()];
   let cursor = p.start > t ? p.start : t;
-  const { minutes: cap, days } = calendar(p.config),
+  const days = studyDays(p.config),
+    cap = Math.max(...days.map((n) => weekday(p.config, n))),
     last = days.at(-1);
-  const load = (a) => (a.exclusive ? cap : a.minutes);
+  const load = (a, d = cursor) =>
+    a.exclusive ? Math.max(a.minutes, capacity(p, d)) : a.minutes;
   const off = new Set(p.off);
   for (const a of all)
     if (done(p, a.sid)) {
       const x = p.when[a.sid];
       dates[a.sid] = x;
-      used[x] = (used[x] || 0) + load(a);
+      used[x] = (used[x] || 0) + load(a, x);
     }
-  function fit(m) {
+  function fit(a) {
+    check(
+      a.minutes <= cap,
+      "Increase a recurring budget to fit " +
+        a.title +
+        " (" +
+        a.minutes +
+        " min).",
+    );
     while (
       !allowed(p, cursor) ||
       off.has(cursor) ||
-      (used[cursor] || 0) + m > cap
+      a.minutes > capacity(p, cursor) ||
+      (used[cursor] || 0) + load(a) > capacity(p, cursor)
     )
       cursor = plus(cursor, 1);
   }
@@ -356,8 +416,7 @@ export function schedule(p, t = today()) {
     const b = "@" + g.id;
     let buffer;
     for (const a of open) {
-      const m = load(a);
-      fit(m);
+      fit(a);
       if (
         g.buffer &&
         !done(p, b) &&
@@ -368,15 +427,15 @@ export function schedule(p, t = today()) {
         // Hold the last available weekly buffer day before this block finishes.
         const remaining = open
           .slice(open.indexOf(a))
-          .reduce((s, x) => s + load(x), 0);
+          .reduce((s, x) => s + load(x, cursor), 0);
         if (remaining < cap * days.length) {
           buffer = cursor;
           cursor = plus(cursor, 1);
-          fit(m);
+          fit(a);
         }
       }
       dates[a.sid] = cursor;
-      used[cursor] = (used[cursor] || 0) + m;
+      used[cursor] = (used[cursor] || 0) + load(a);
     }
     if (!g.id) continue;
     const span = g.items
@@ -391,6 +450,7 @@ export function schedule(p, t = today()) {
       !buffer &&
       days.length > 1 &&
       (day(end) || 7) === last - 1 &&
+      allowed(p, plus(end, 1)) &&
       !off.has(plus(end, 1)) &&
       !used[plus(end, 1)]
     )
@@ -400,7 +460,7 @@ export function schedule(p, t = today()) {
         sid: b,
         id: b,
         title: "Buffer · " + g.title,
-        minutes: cap,
+        minutes: buffer ? capacity(p, buffer) : cap,
         type: "Buffer",
         deps: [],
         milestone: g.id,
@@ -413,7 +473,7 @@ export function schedule(p, t = today()) {
       if (p.when[b]) buffer = p.when[b];
       if (buffer) {
         dates[b] = buffer;
-        used[buffer] = cap;
+        used[buffer] = capacity(p, buffer);
       }
     }
     const due = settings.due || g.due || end;

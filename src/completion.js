@@ -1,3 +1,4 @@
+import { pending, rule } from "./evidence.js";
 // Requirements describe outcomes. Sessions are only the calendar representation.
 export function validateRequirements(c, check, id, text, list, fields) {
   const tasks = new Set(c.tasks.map((t) => t.id)),
@@ -65,7 +66,11 @@ export function completion(p, model) {
     tasks = new Map(c.tasks.map((t) => [t.id, t]));
   const finished = new Set();
   for (const a of model.all)
-    if (p.s[a.sid] === "Done" && a.deps.every((d) => finished.has(d)))
+    if (
+      p.s[a.sid] === "Done" &&
+      (model.refs.get(a.id) !== a.sid || !pending(p, a.id).length) &&
+      a.deps.every((d) => finished.has(d))
+    )
       finished.add(a.sid);
   function report(scope, children = []) {
     const plan = scope === c,
@@ -84,18 +89,29 @@ export function completion(p, model) {
       const key = checkKey(plan ? null : scope.id, v.id);
       return { ...v, key, done: !!p.checks?.[key] };
     });
-    const rows = [...children, ...work, ...checks],
-      count = rows.filter((x) => x.done).length;
+    const key = plan ? "@plan" : "@course:" + scope.id;
+    const outstanding = pending(p, key),
+      policy = rule(c, key);
+    const met =
+      Number(!!policy.proof) + Number(!!policy.criterion) - outstanding.length;
+    const rows = [
+        ...children,
+        ...work,
+        ...checks,
+        ...outstanding.map(() => ({ done: false })),
+      ],
+      count = rows.filter((x) => x.done).length + met;
     return {
       id: scope.id,
       title: scope.title,
       partial: scope.partial,
+      outstanding,
       work,
       checks,
       children,
       count,
-      total: rows.length,
-      done: count === rows.length,
+      total: rows.length + met,
+      done: count === rows.length + met,
     };
   }
   const courses = (c.courses || []).map((o) => report(o));

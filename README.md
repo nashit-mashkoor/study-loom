@@ -103,3 +103,21 @@ For example, both courses here require the same final task. It is scheduled once
 To count individual tasks alone, set the plan's required courses to an empty array and supply task IDs in requirements.tasks. Course selection carries course requirements. A new plan gets its own plan requirements. Keep check IDs stable in revisions.
 
 Link a Google Doc once under Overview → Plan notes. Copy the notes outline into the document. Paste optional course or task heading links in their respective views. Task links take priority over course links, then the plan link. Removing a more specific link restores inheritance. Document links and check states are personal progress and stay out of exported course templates.
+
+## Dashboard and availability
+
+Dashboard shows the next seven scheduled days across enabled plans. Show more days expands the list. Configure or open a plan independently of pausing it. Existing libraries initially enable only the previously selected plan. New plans start enabled. Pausing hides future work without deleting history. The selected plan index remains separate from each plan's enabled flag.
+
+Each schedule has its own daily budget. In Configure → Time budget, set the base minutes, individual weekday overrides and special dates. A blank weekday uses the base schedule, zero means off, and a date overrides the weekday. Skipped days are still excluded. Videos stay intact and need at least one sufficiently long recurring day. Changes that would redivide recorded sessions are rejected. The following example sets a two-hour Saturday, a shorter Wednesday and a one-time day off.
+
+```json
+{"minutes":90,"days":[1,2,3,4,5,6],"weekdays":{"3":45,"6":120},"dates":{"2027-01-01":0}}
+```
+
+Budgets add together by default. Optionally set a shared daily limit on the dashboard to rotate plans and carry excess work forward. Clear the field to disable the limit. The limit must accommodate each scheduled session. The limit controls scheduling, not retrospective entries. Single-plan previews do not include competition with other plans.
+
+## Completion and evidence
+
+In Plan settings select the plan, a course or a task. Set an optional manual condition, record confirmation, or require a social proof URL. In JSON, criterion is a string and proof is a boolean at each level. The plan's taskProof sets the default for all tasks. A task can override this with proof set explicitly to true or false. Course and plan proof apply only to those outcomes. Task evidence is checked at the last session, including bulk completion. Existing session history remains intact when new requirements are applied. Studyloom stores links and confirmations and does not post, fetch or independently verify social content.
+
+Output resources include the plan Google Doc, custom named URLs and evidence. These, activation state, and the optional shared dailyLimit are in the progress backup and Supabase payload. They stay out of reusable configs. No database schema change is needed. Run checks/dashboard.py with the mock build for the multi-plan browser test.

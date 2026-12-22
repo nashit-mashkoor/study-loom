@@ -1,3 +1,4 @@
+import { validateEvidence } from "./evidence.js";
 import { validateChecks } from "./completion.js";
 import { validateDocs } from "./documents.js";
 import {
@@ -33,7 +34,6 @@ export function append(c, delta) {
     );
   const combined = {
     ...c,
-    ...delta,
     calendar: c.calendar,
     provider: c.provider,
     title: c.title,
@@ -109,6 +109,7 @@ export function restore(obj) {
   );
   for (const p of obj.plans) {
     compile(p.config);
+    validateEvidence(p);
     validateDocs(p);
     validateChecks(p);
     check(
@@ -135,6 +136,13 @@ export function restore(obj) {
     }
     schedule(p);
   }
+  if (obj.dailyLimit != null)
+    check(
+      Number.isInteger(obj.dailyLimit) &&
+        obj.dailyLimit >= 10 &&
+        obj.dailyLimit <= 1440,
+      "Invalid daily limit.",
+    );
   return obj;
 }
 export function initial() {
@@ -192,6 +200,7 @@ export function revise(p, c) {
         after.groups.has(id),
         "Keep the milestone with saved settings: " + id,
       );
+  validateEvidence({ ...p, config: c });
   validateDocs({ ...p, config: c });
   validateChecks({ ...p, config: c });
   return { ...p, config: c };

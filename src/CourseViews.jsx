@@ -1,3 +1,4 @@
+import { Evidence } from "./Workspace";
 import Requirements from "./Requirements";
 import DocLinks from "./DocLinks";
 import React, { useState } from "react";
@@ -110,6 +111,17 @@ export function Courses({
           )}
         </section>
         <DocLinks key={item.id} p={p} course={item.id} change={change} />
+        {item.id && (
+          <details className="pad">
+            <summary>Course completion & social proof</summary>
+            <Evidence
+              key={item.id}
+              p={p}
+              change={change}
+              scope={"@course:" + item.id}
+            />
+          </details>
+        )}
         {item.result && (
           <Requirements
             report={item.result}

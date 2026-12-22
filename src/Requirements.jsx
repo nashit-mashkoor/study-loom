@@ -13,6 +13,11 @@ export default function Requirements({
         <h3>{name} requirements</h3>
         <strong>{r.done ? "Complete" : r.count + " / " + r.total}</strong>
       </div>
+      {r.outstanding?.map((s, i) => (
+        <p className="warn" key={i}>
+          {s}
+        </p>
+      ))}
       {r.partial && (
         <p>
           Only the selected work counts here. Finishing it does not certify the

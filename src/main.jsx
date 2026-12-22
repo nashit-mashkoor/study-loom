@@ -202,7 +202,12 @@ function Link({ name, href }) {
 import Requirements from "./Requirements";
 import { Shelf, Courses } from "./CourseViews";
 import { summarize, withCourses } from "./courses";
+import { Dashboard, Settings, Evidence } from "./Workspace";
+import { normalize, portfolio } from "./portfolio";
+import { rule as evidenceRule, validateEvidence } from "./evidence";
+import { studyDays } from "./engine";
 const pages = [
+  "Dashboard",
   "Overview",
   "Courses",
   "Milestones",
@@ -213,8 +218,9 @@ const pages = [
 import DocLinks from "./DocLinks";
 import { Account } from "./Cloud";
 function App({ cloud }) {
-  const [db, set] = useState(() => cloud?.db || initial()),
-    [page, nav] = useState("Overview"),
+  const [stored, set] = useState(() => cloud?.db || initial()),
+    db = React.useMemo(() => normalize(stored), [stored]),
+    [page, nav] = useState("Dashboard"),
     [modal, open] = useState(null),
     [undo, remember] = useState(null),
     [week, move] = useState(null),
@@ -228,7 +234,8 @@ function App({ cloud }) {
   const raw = db.plans[db.active],
     c = React.useMemo(() => withCourses(raw.config), [raw.config]),
     p = React.useMemo(() => ({ ...raw, config: c }), [raw, c]),
-    plan = React.useMemo(() => schedule(p, t), [p, t]),
+    view = React.useMemo(() => portfolio(db, t), [db, t]),
+    plan = view.models[db.active],
     { all, stats, dates, sorted, next, finish, completed, sessions } = plan;
   const courseList = summarize(p, plan),
     courseName = (x) =>
@@ -241,7 +248,7 @@ function App({ cloud }) {
     go("Courses");
     select(id);
   }
-  const cal = calendar(c),
+  const cal = { ...calendar(c), days: studyDays(c) },
     weekLabel =
       cal.days.join() === "1,2,3,4,5,6"
         ? "Mon – Sat"
@@ -256,7 +263,7 @@ function App({ cloud }) {
     ].sort(),
     upcoming = stats.filter((g) => g.open.length),
     weekly = sorted.filter(
-      (a) => dates[a.sid] >= w && dates[a.sid] <= plus(w, cal.days.at(-1) - 1),
+      (a) => dates[a.sid] >= w && dates[a.sid] <= plus(w, 6),
     );
   const type = (a) => p.types[a.sid] || a.type,
     types = [
@@ -300,6 +307,8 @@ function App({ cloud }) {
       if (!d.plans[d.active].config.courses)
         d.plans[d.active].config = structuredClone(c);
       fn(d.plans[d.active], d);
+      for (const v of d.plans) validateEvidence(v);
+      if (track) portfolio(d, t);
       if (track) remember(db);
       else remember(null);
       save(d);
@@ -307,9 +316,18 @@ function App({ cloud }) {
         open(null);
         move(null);
       }
+      return true;
     } catch (e) {
       alert(e.message);
     }
+  }
+  function visit(i, page, sid) {
+    if (i !== db.active) {
+      save({ ...db, active: i });
+      remember(null);
+    }
+    go(page);
+    if (sid) open(sid);
   }
   function go(x) {
     nav(x);
@@ -475,7 +493,7 @@ function App({ cloud }) {
     <>
       <header>
         <div className="wrap top">
-          <button className="logo" onClick={() => go("Overview")}>
+          <button className="logo" onClick={() => go("Dashboard")}>
             <span>
               <Layers />
             </span>
@@ -526,7 +544,7 @@ function App({ cloud }) {
             <button
               aria-label="Settings"
               className="icon"
-              onClick={() => open("@settings")}
+              onClick={() => go("Plan settings")}
             >
               <Settings2 />
             </button>
@@ -545,7 +563,9 @@ function App({ cloud }) {
             <div className="eyebrow">
               {page === "Overview"
                 ? c.provider || "Personal study plan"
-                : c.title}
+                : page === "Dashboard"
+                  ? "All active plans"
+                  : c.title}
             </div>
             <h1>
               {page === "Overview"
@@ -555,12 +575,32 @@ function App({ cloud }) {
                   : page}
             </h1>
           </div>
-          <button className="outline" onClick={() => open("@settings")}>
+          <button className="outline" onClick={() => go("Plan settings")}>
             <CalendarDays />
             {fmt(t, true)}
             <ChevronDown />
           </button>
         </div>
+        {page === "Dashboard" && (
+          <Dashboard {...{ db, view, change, visit, t, add }} />
+        )}
+        {page === "Plan settings" && (
+          <Settings
+            key={db.active}
+            {...{ p, db, view, change, add, open, showCourse }}
+          />
+        )}
+        {page !== "Dashboard" && page !== "Plan settings" && (
+          <div className="planNav">
+            <small>
+              {p.enabled ? "Active" : "Paused · excluded from dashboard"}
+            </small>
+            <button className="text" onClick={() => go("Plan settings")}>
+              <Settings2 />
+              Plan settings
+            </button>
+          </div>
+        )}
         {page === "Add" && (
           <Importer
             key={db.active + "-" + initialMode}
@@ -569,12 +609,13 @@ function App({ cloud }) {
             plans={db.plans}
             t={t}
             apply={(candidate, adding) => {
-              if (adding) download("studyloom-before-change-backup", db);
-              change((v, d) => {
+              if (adding) download("studyloom-before-change-backup", stored);
+              const applied = change((v, d) => {
                 if (adding) d.plans[d.active] = candidate;
-                else d.active = d.plans.push(candidate) - 1;
+                else
+                  d.active = d.plans.push({ ...candidate, enabled: true }) - 1;
               });
-              go("Overview");
+              if (applied) go("Overview");
             }}
           />
         )}
@@ -685,7 +726,7 @@ function App({ cloud }) {
                 <div>
                   <small>Study schedule</small>
                   <strong>{weekLabel}</strong>
-                  <small>{cal.minutes} min per day</small>
+                  <small>{cal.minutes} min base</small>
                 </div>
                 <div>
                   <small>{next ? "Scheduled through" : "Last session"}</small>
@@ -909,7 +950,9 @@ function App({ cloud }) {
                 ) {
                   download("studyloom-before-restore-backup", db);
                   remember(db);
-                  save(value);
+                  const restored = normalize(value);
+                  portfolio(restored, t);
+                  save(restored);
                   go("Overview");
                 }
               } catch (e) {
@@ -938,6 +981,18 @@ function App({ cloud }) {
                 </button>
               )}
               {!a.buffer && <DocLinks p={p} task={a} change={change} />}
+              {!a.buffer && (
+                <details
+                  open={
+                    evidenceRule(c, a.id).proof ||
+                    a.criterion !== undefined ||
+                    undefined
+                  }
+                >
+                  <summary>Task completion & social proof</summary>
+                  <Evidence scope={a.id} p={p} change={change} />
+                </details>
+              )}
               {gate(a)}
               {links([a])}
               <p className="description">{a.description}</p>

@@ -40,6 +40,7 @@ def launch():
  p.get_by_label('Password').fill('test-password')
  click(p,'Sign in')
  synced(p)
+ click(p,'Overview')
  return p
 assert 'mock.supabase.co' in Path('dist/index.html').read_text()
 a=launch()
@@ -56,6 +57,8 @@ def note(p,value):
  p.wait_for_timeout(1300)
 note(z,'from second')
 click(a,'Sync now')
+synced(a)
+click(a,"Overview")
 a.wait_for_timeout(500)
 click(a,'Open session')
 assert a.locator('dialog textarea').input_value()=='from second'
@@ -68,6 +71,7 @@ a.wait_for_timeout(1800)
 assert db['payload']['plans'][0]['n']['course-1']=='offline'
 print('offline flushed')
 click(z,'Sync now')
+synced(z);click(z,'Overview')
 z.wait_for_timeout(500)
 a.context.set_offline(True)
 note(a,'mine')
