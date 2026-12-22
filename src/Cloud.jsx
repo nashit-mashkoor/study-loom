@@ -82,6 +82,113 @@ export function Account({ children }) {
     </Workspace>
   );
 }
+function PasswordChange() {
+  const dialog = useRef(null);
+  const [message, report] = useState(""),
+    [busy, setBusy] = useState(false);
+  return (
+    <>
+      <button
+        className="text"
+        onClick={() => {
+          report("");
+          dialog.current.showModal();
+        }}
+      >
+        Change password
+      </button>
+      <dialog
+        aria-label="Change password"
+        ref={dialog}
+        onClose={() => dialog.current.querySelector("form").reset()}
+        onCancel={(event) => {
+          if (busy) event.preventDefault();
+        }}
+      >
+        <form
+          className="inside"
+          method="dialog"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget,
+              fields = new FormData(form);
+            const password = fields.get("new"),
+              current_password = fields.get("current");
+            if (password !== fields.get("confirm"))
+              return report("The new passwords do not match.");
+            if (password === current_password)
+              return report("Choose a different password.");
+            setBusy(true);
+            report("");
+            try {
+              const { error } = await client.auth.updateUser({
+                current_password,
+                password,
+              });
+              if (error) throw error;
+              form.reset();
+              report(
+                "Password updated. Use the new password on your other devices.",
+              );
+            } catch {
+              report(
+                "Password update failed. Check your current password or sign in again and retry.",
+              );
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <h2>Change password</h2>
+          <p>Use a unique password of at least 14 characters.</p>
+          <label>
+            Current password
+            <input
+              name="current"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
+          </label>
+          <label>
+            New password
+            <input
+              name="new"
+              type="password"
+              autoComplete="new-password"
+              minLength={14}
+              required
+            />
+          </label>
+          <label>
+            Confirm new password
+            <input
+              name="confirm"
+              type="password"
+              autoComplete="new-password"
+              minLength={14}
+              required
+            />
+          </label>
+          <p role="status">{message}</p>
+          <div className="buttons">
+            <button type="submit" className="primary" disabled={busy}>
+              Update password
+            </button>
+            <button
+              type="button"
+              className="outline"
+              disabled={busy}
+              onClick={() => dialog.current.close()}
+            >
+              Close
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </>
+  );
+}
 function Workspace({ user, children }) {
   const uid = user.id,
     storage = "studyloom-cache:" + endpoint + ":" + uid;
@@ -323,6 +430,7 @@ function Workspace({ user, children }) {
         <RefreshCw />
         {view.status}
       </button>
+      <PasswordChange />
       <button className="text" onClick={() => ref.current.logout()}>
         <LogOut />
         Sign out

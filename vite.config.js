@@ -1,3 +1,4 @@
+import { checkClient } from "./scripts/check-client.mjs";
 import { defineConfig, loadEnv } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
@@ -16,6 +17,14 @@ export default defineConfig({
     "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(key)
   },
   base: "./",
-  plugins: [viteSingleFile()],
+  plugins: [viteSingleFile(), {
+    name: "verify-browser-output",
+    enforce: "post",
+    writeBundle(_, bundle) {
+      for (const asset of Object.values(bundle)) {
+        checkClient(asset.type === "chunk" ? asset.code : Buffer.from(asset.source).toString("utf8"));
+      }
+    }
+  }],
   build: { target: "es2022" },
 });
